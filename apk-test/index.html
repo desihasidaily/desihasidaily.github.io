@@ -107,14 +107,14 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div>
 <div class="card phonewrap">
 <h2>📱 Test Phone</h2>
-<div class="phone" id="phone"><iframe id="screen" title="App screen test" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups"></iframe></div>
+<div class="phone" id="phone"><iframe id="screen" title="App screen test" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
 <div class="phonebar">
 <button class="btn ghost" id="btnBack">◀ Back</button>
 <button class="btn ghost" id="btnRotate">🔄 Rotate</button>
 <button class="btn ghost" id="btnReload">↻ Reload app</button>
 <button class="btn green" id="btnAuto" disabled>▶ Auto-test buttons</button>
 </div>
-<p style="color:#7c8dab;font-size:13px">WebView / HTML apps run here with their real screen. Native apps show the full package report on the right.</p>
+<p style="color:#7c8dab;font-size:13px">WebView / HTML apps run here with their real screen. Native apps show the full package report on the right. Voice buttons use your browser voice here (tap 🔊 Listen / Auto voice inside the app).</p>
 </div>
 <div class="card">
 <h2>🧾 Test Log</h2>
@@ -301,10 +301,21 @@ const SHIM="<script>(function(){var send=function(t,m){try{parent.postMessage({l
 +"window.addEventListener('error',function(e){send('error',(e.message||'error')+' @line '+(e.lineno||'?'))});"
 +"window.addEventListener('unhandledrejection',function(e){send('error','Promise: '+((e.reason&&e.reason.message)||e.reason))});"
 +"['log','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){send('console-'+k,[].join.call(arguments,' '));o.apply(console,arguments)}});"
-+"var stub=new Proxy({},{get:function(t,p){return function(){send('bridge','Native bridge '+String(p)+'() called (browser stub)');return '';}}});"
++"var stub=new Proxy({},{get:function(t,p){"
++"if(p==='ttsReady')return function(){return true};"
++"if(p==='ttsSpeak')return function(text,lang,rate,id){send('bridge','Voice (browser): '+String(text).slice(0,60));"
++"if(!('speechSynthesis' in window))return 'error';"
++"try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(text));u.lang=lang||'en-US';u.rate=rate||1;"
++"var vs=speechSynthesis.getVoices()||[];var pick=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(String(u.lang).slice(0,2).toLowerCase())===0})[0];if(pick)u.voice=pick;"
++"u.onend=function(){if(window.alTtsEvent)window.alTtsEvent('done',String(id))};"
++"u.onerror=function(){if(window.alTtsEvent)window.alTtsEvent('error',String(id))};"
++"speechSynthesis.speak(u);speechSynthesis.resume();return 'ok'}catch(e){return 'error'}};"
++"if(p==='ttsStop')return function(){try{speechSynthesis.cancel()}catch(e){}};"
++"if(p==='wikiStatus')return function(){return JSON.stringify({top:{ready:true,part:0},simple:{ready:true,part:0},free:0})};"
++"return function(){send('bridge','Native bridge '+String(p)+'() called (browser stub)');return '';}}});"
 +"['Android','NativeBridge','AndroidBridge','JSBridge','ALNative','MewNative'].forEach(function(n){if(!window[n])window[n]=stub});"
 +"window.addEventListener('message',function(e){if(!e.data||e.data.labCmd!=='autotest')return;"
-+"var btns=[].slice.call(document.querySelectorAll('button,a,[onclick]')).filter(function(b){var r=b.getBoundingClientRect();return r.width>0&&r.height>0});"
++"var btns=[].slice.call(document.querySelectorAll('button,a,[onclick]')).filter(function(b){var r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;var h=b.getAttribute&&b.getAttribute('href');if(h&&/^https?:/i.test(h))return false;return true});"
 +"send('autotest','Found '+btns.length+' tappable items. Tapping first 25...');var i=0;"
 +"var step=function(){if(i>=Math.min(btns.length,25)){send('autotest','Auto-test done: tapped '+i+' items');return}"
 +"var b=btns[i++];try{send('tap','Tap: '+((b.innerText||b.value||b.tagName).trim().slice(0,60)));b.click()}catch(err){send('error','Tap failed: '+err.message)}"
