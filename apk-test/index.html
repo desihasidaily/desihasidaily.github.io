@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Android APK Tester Online — No Login, No Time Limit | APK Test Lab</title>
-<meta name="description" content="Test your Android APK free in your browser. No login, no time limit, no upload to any server. Package report, permissions, version, SDK, JavaScript error check, phone-frame screen test and auto-tap button test for developers.">
-<meta name="keywords" content="free android emulator online, test APK online, APK tester, android app test, no login emulator, APK checker, developer tools">
+<title>Free APK Tester + Prompt App Builder — Build & Download APK Online, No Login | APK Test Lab</title>
+<meta name="description" content="Build an Android app from a prompt or raw code, edit it live, test your APK and download a signed APK free in your browser. No login, no time limit. Plus free VPN servers for many countries. No login, no time limit. Package report, permissions, JavaScript error check, phone-frame screen test, live free VPN server list with OpenVPN config download, IP checker and web proxy browser.">
+<meta name="keywords" content="free android emulator online, test APK online, APK tester, android app test, no login emulator, APK checker, developer tools, free VPN, free VPN servers all countries, OpenVPN config download, web proxy, what is my IP">
 <meta property="og:title" content="APK Test Lab — Free Android APK Tester, No Login">
 <meta property="og:description" content="Drop your APK, see the full test result in seconds. Your file never leaves your device.">
 <meta property="og:type" content="website">
@@ -72,25 +72,117 @@ summary{font-weight:700;cursor:pointer}
 details p{color:#b7c3d9}
 footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:14px;text-align:center}
 .hidden{display:none}
+.vpnbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.vpnbar select,.vpnbar input{flex:1;min-width:200px;background:#0b1526;color:#eef2ff;border:1px solid #24507e;border-radius:10px;padding:11px 13px;font-size:15px}
+.server{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0b1526;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.server .flag{font-size:30px;line-height:1}
+.server .meta{flex:1;min-width:190px}
+.server .meta b{color:#fff}
+.server .sub{color:#93a5c0;font-size:13px}
+#vpnStatus,#proxyStatus,#ipResult{color:#fbbf24;font-weight:600;min-height:24px;margin:8px 0}
+#proxyFrame{width:100%;height:520px;border:1px solid #1e293b;border-radius:12px;background:#fff}
+.steps li{margin-bottom:7px}
+.builder-grid{display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+@media(max-width:900px){.builder-grid{grid-template-columns:1fr}}
+#promptInput,#appNameInput{width:100%;background:#0b1526;color:#eef2ff;border:1px solid #24507e;border-radius:12px;padding:13px;font-size:16px;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:#132238;border:1px solid #24507e;color:#bae6fd;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip:hover{background:#1c3556;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
+.tabs button{background:#0b1526;color:#93a5c0;border:1px solid #1e293b;border-bottom:0;border-radius:10px 10px 0 0;padding:9px 15px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#050a14;color:#7dd3fc}
+#codeEditor{width:100%;height:380px;background:#050a14;color:#e2e8f0;border:1px solid #1e293b;border-radius:0 12px 12px 12px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;tab-size:2}
+#builderLog{background:#050a14;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;height:170px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#builderLog .err{color:#fca5a5}#builderLog .ok{color:#86efac}#builderLog .tap{color:#7dd3fc}#builderLog .dim{color:#64748b}
+#builderStatus{text-align:center;color:#fbbf24;min-height:24px;font-weight:600;margin:10px 0}
+#fileList .pill{margin:0 4px 6px 0}
+.dlrow{display:flex;gap:10px;flex-wrap:wrap}.dlrow .btn{flex:1;min-width:170px;padding:14px;font-size:16px}
+
 </style>
 </head>
 <body>
 <header><div class="nav">
 <a class="logo" href="./">APK <span>Test Lab</span></a>
-<a href="#tester">Test APK</a><a href="#how">How it works</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
+<a href="#builder">✨ Build App</a><a href="#tester">Test APK</a><a href="#vpn">🌍 Free VPN</a><a href="#how">How it works</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
 <a href="https://desihasidaily.github.io/" style="margin-left:auto">GOD AI — free social media automation</a>
 </div></header>
 
 <div class="wrap">
 <div class="hero">
-<h1>Free Android APK Tester<br><span>No login. No time limit.</span></h1>
-<p>Developers: drop your APK file here and see the full test result in seconds — package name, version, Android version support, permissions, signing, JavaScript errors, and your app screen running in a phone frame with an auto-tap button test.</p>
+<h1>Build &amp; Test Android Apps Free<br><span>No login. No time limit.</span></h1>
+<p>Write a prompt and your app is built with source files automatically — or paste raw code / open source files and fix mistakes live in the phone preview. Then download your signed APK. Developers can also drop an APK for the full test result in seconds. Everything is free, supported by ads.</p>
 <div class="badges">
 <span class="badge">100% Free</span><span class="badge">No sign-up</span><span class="badge">No 10-minute limit</span>
-<span class="badge">File never leaves your device</span><span class="badge">Works on phone &amp; computer</span>
+<span class="badge">File never leaves your device</span><span class="badge">Works on phone &amp; computer</span><span class="badge">✨ Prompt → App → APK download</span><span class="badge">🌍 Free VPN servers — many countries</span>
 </div>
 </div>
 
+
+<section id="builder">
+<h2 style="text-align:center;font-size:30px;margin-bottom:6px">✨ Prompt App Builder + Live Code Editor</h2>
+<p style="text-align:center;color:#aebbd2;max-width:800px;margin:0 auto 16px">Like an AI app studio, but <strong>completely free — only ads</strong>. Write a prompt and the source files (<strong>index.html, style.css, app.js</strong>) are found and created automatically. Or paste raw coding data, or open your source files / ZIP — the entry file is auto-found. Mistakes show live in the phone and can be fixed right here. When everything is ready, <strong>download your signed APK</strong>.</p>
+<div class="builder-grid">
+<div>
+<div class="card">
+<h2>1️⃣ Describe your app (prompt)</h2>
+<textarea id="promptInput" rows="3" placeholder="Example: calculator app banao / make a to-do list app / weather app / snake game"></textarea>
+<input id="appNameInput" placeholder="App name (auto-filled from your prompt)">
+<div class="chips">
+<button class="chip" data-prompt="calculator app">🧮 Calculator</button>
+<button class="chip" data-prompt="to-do list app">✅ To-Do List</button>
+<button class="chip" data-prompt="weather app">🌤️ Weather</button>
+<button class="chip" data-prompt="snake game">🐍 Snake Game</button>
+<button class="chip" data-prompt="quiz app">❓ Quiz</button>
+<button class="chip" data-prompt="expense tracker app">💰 Expense</button>
+<button class="chip" data-prompt="notes app">📝 Notes</button>
+<button class="chip" data-prompt="portfolio website app">🌐 Portfolio</button>
+</div>
+<div class="dlrow">
+<button class="btn green" id="btnBuildPrompt">🛠️ Build app from prompt</button>
+<button class="btn ghost" id="btnOpenSource">📂 Open raw code / source files / ZIP</button>
+</div>
+<input type="file" id="sourceFiles" class="hidden" multiple accept=".html,.htm,.css,.js,.mjs,.json,.txt,.zip,.png,.jpg,.jpeg,.gif,.webp,.svg">
+<div id="builderStatus"></div>
+<div id="fileList"></div>
+</div>
+<div class="card" id="editor">
+<h2>2️⃣ Live code editor — fix mistakes here</h2>
+<p style="font-size:14px">Paste raw HTML/CSS/JS code, or edit the files. The phone preview updates live. Errors appear in the log below — press <strong>Auto-fix errors</strong> for common mistakes.</p>
+<div class="tabs">
+<button data-btab="index.html" class="active">index.html</button>
+<button data-btab="style.css">style.css</button>
+<button data-btab="app.js">app.js</button>
+<span id="editorMeta" style="margin-left:auto;color:#7c8dab;font-size:13px;align-self:center"></span>
+</div>
+<textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+<div class="phonebar" style="justify-content:flex-start">
+<button class="btn" id="btnRunPreview">▶ Run preview</button>
+<button class="btn green" id="btnAutoFix">🛠️ Auto-fix errors</button>
+<button class="btn ghost" id="btnCopyCode">Copy full code</button>
+</div>
+<h3>🧾 Builder log</h3>
+<div id="builderLog"><span class="dim">Your app log will appear here…</span></div>
+</div>
+<div class="card" id="builderDownload">
+<h2>3️⃣ Download your app</h2>
+<div class="dlrow">
+<button class="btn green" id="btnDownloadApk">⬇ Download APK</button>
+<button class="btn" id="btnDownloadSource">⬇ Source ZIP</button>
+<button class="btn ghost" id="btnDownloadHtml">⬇ HTML file</button>
+</div>
+<p style="font-size:14px"><strong>Real signed APK:</strong> your app is packed into an Android WebView app and signed in your browser with APK Signature Scheme v2 (target Android 16, works on Android 7+). Your signing key is made once and kept only in this browser, so your future downloads can update the same app — if you clear browser data, a new key is made and the old app must be uninstalled first. On first install, Android will ask you to allow installing from your browser/files app. For Google Play Store release you still need your own Play signing and store checks; this free APK is for testing and direct sharing.</p>
+</div>
+</div>
+<div>
+<div class="card phonewrap">
+<h2>📱 Live Preview Phone</h2>
+<div class="phone"><iframe id="builderScreen" title="Built app live preview" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
+<p style="color:#7c8dab;font-size:13px">Your app runs here live while you type. Tap buttons and test it like a real phone.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="adbox">Advertisement</div>
 <div id="tester">
 <div id="drop" role="button" tabindex="0" aria-label="Upload APK file to test">
 <div class="big">📱</div>
@@ -113,6 +205,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <button class="btn ghost" id="btnRotate">🔄 Rotate</button>
 <button class="btn ghost" id="btnReload">↻ Reload app</button>
 <button class="btn green" id="btnAuto" disabled>▶ Auto-test buttons</button>
+<button class="btn" id="btnEditTested">✏️ Edit this app code live</button>
 </div>
 <p style="color:#7c8dab;font-size:13px">WebView / HTML apps run here with their real screen. Native apps show the full package report on the right. Voice buttons use your browser voice here (tap 🔊 Listen / Auto voice inside the app).</p>
 </div>
@@ -141,6 +234,58 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 
 <div class="adbox">Advertisement</div>
 
+<section id="vpn">
+<h2 style="text-align:center;font-size:30px;margin-bottom:6px">🌍 Free VPN — All Countries</h2>
+<p style="text-align:center;color:#aebbd2;max-width:780px;margin:0 auto 16px">Live free VPN servers from <strong>VPN Gate</strong> (a University of Tsukuba, Japan research project — real volunteer servers around the world). Pick your country, download the server file, connect in the free OpenVPN app. No login here, no payment, no time limit from us.</p>
+
+<div class="card honest">
+<h2>⚠️ Honest truth first</h2>
+<p><strong>No website can switch ON a VPN for your whole phone or computer.</strong> A browser page cannot change your IP address for all your apps — any site with a magic “Connect VPN” button inside the page is fake. A real VPN needs a small app on your device. So we do the real thing: this page gives you <strong>real, live, free VPN server files for many countries</strong>, and you connect with the free OpenVPN app in about 2 minutes. Countries available change during the day, because volunteers switch their servers on and off — if your country is missing now, load the list again later.</p>
+</div>
+
+<div class="card">
+<h2>1️⃣ Check your IP and country now</h2>
+<p>See what websites see right now. After you connect the VPN, come back and check again — the IP and country should change to your chosen VPN country.</p>
+<div class="vpnbar"><button class="btn" id="btnIp">🔍 Check my IP</button></div>
+<div id="ipResult"></div>
+</div>
+
+<div class="card">
+<h2>2️⃣ Pick a country and download a free server</h2>
+<div class="vpnbar">
+<select id="vpnCountry" aria-label="Choose VPN country"><option value="">🌍 All countries</option></select>
+<button class="btn green" id="btnVpnLoad">↻ Load live servers</button>
+</div>
+<div id="vpnStatus">Press “Load live servers” — the list loads by itself when you scroll here.</div>
+<div id="vpnList"></div>
+<p style="font-size:13px;color:#7c8dab">Server data: VPN Gate public relay list (official list at <a href="https://www.vpngate.net/en/" target="_blank" rel="noopener">vpngate.net</a>). Speed and ping are the server's reported numbers, not a promise. If one server does not connect, download the next one — volunteer servers come and go.</p>
+</div>
+
+<div class="card">
+<h2>3️⃣ Connect (2 minutes, free)</h2>
+<ol class="steps">
+<li>Install the free <strong>OpenVPN Connect</strong> app (Android / iPhone), or <strong>OpenVPN for Android</strong>. On Windows/Mac, get OpenVPN from <a href="https://openvpn.net/community-downloads/" target="_blank" rel="noopener">openvpn.net</a>.</li>
+<li>Download a server file above (the <strong>.ovpn</strong> file for your country).</li>
+<li>Open the OpenVPN app → <strong>Import / +</strong> → choose the downloaded .ovpn file.</li>
+<li>Tap <strong>Connect</strong>. If it asks for username and password, both are: <strong>vpn</strong> / <strong>vpn</strong>.</li>
+<li>Come back here and press <strong>Check my IP</strong> — your country should now show the VPN country. 🎉</li>
+</ol>
+<p><strong>Stay safe:</strong> these are volunteer-run servers. The volunteer can see unencrypted traffic after the server, and many keep logs for about 2 weeks. Use them for browsing and testing — <strong>never for banking, passwords or private accounts</strong>. For everyday private use, a trusted free VPN app is safer (for example Proton VPN Free: no data limit, but only 10 countries and the app picks the server for you).</p>
+</div>
+
+<div class="card">
+<h2>🌐 Web Proxy Browser (no install)</h2>
+<p>Want to open one website through a proxy right now, without installing anything? Type the website address. A public proxy server fetches the page for you, so that website sees the proxy's IP, not yours.</p>
+<div class="vpnbar">
+<input id="proxyUrl" type="url" inputmode="url" placeholder="example.com" aria-label="Website address to open through proxy">
+<button class="btn" id="btnProxy">Open via proxy</button>
+</div>
+<div id="proxyStatus"></div>
+<iframe id="proxyFrame" title="Web proxy browser" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+<p style="font-size:13px;color:#7c8dab"><strong>Honest limits:</strong> this is a web proxy, not a full VPN. You cannot choose the proxy country here (for a chosen country, use the VPN servers above), only this one page goes through the proxy, some websites block proxies or look broken, and links inside may open directly. <strong>Never type a password, bank detail or OTP into a proxied page.</strong></p>
+</div>
+</section>
+
 <section id="how">
 <h2 style="text-align:center;font-size:28px">How it works</h2>
 <div class="cols">
@@ -160,6 +305,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <li><strong>Native apps</strong> (pure Java/Kotlin/Flutter UI): you get the complete package, permission, version and signing report here; the actual screen still needs a real phone or a paid cloud emulator.</li>
 <li>Camera, GPS, calls, in-app purchases and Google Play services cannot run in a browser.</li>
 <li>Always do one final install test on a real Android phone before release.</li>
+<li><strong>Prompt-built APKs</strong> are WebView apps signed in your browser — perfect for testing and direct sharing. Native features like camera/GPS inside your built app depend on browser/WebView support, and Google Play release still needs your own Play signing and review.</li>
 </ul>
 </div>
 </section>
@@ -171,12 +317,20 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <details><summary>Why does my app screen not open?</summary><p>Your app is probably a native app without an HTML screen inside. The package report, permissions and version checks still work. For the screen, install it once on a real phone.</p></details>
 <details><summary>What errors can this catch?</summary><p>Broken or duplicated JavaScript, buttons that crash, missing signing, wrong version codes, too many permissions, old target Android versions, and screens that do not fit a phone — the common reasons an app looks “installed but broken” for users.</p></details>
 <details><summary>Which APK size is supported?</summary><p>Most APKs work. Very large files (above roughly 300 MB) depend on your device memory, because the file is opened in your browser.</p></details>
+<details><summary>Is the free VPN real? Can I choose any country?</summary><p>Yes, the servers are real: they come live from VPN Gate, a University of Tsukuba research project with volunteer servers worldwide. You download a real OpenVPN server file for the country you pick and connect in the free OpenVPN app. No website can turn on a VPN for your whole phone by itself, so beware of pages with a magic in-page “Connect” button. Available countries change during the day as volunteers come online and go offline.</p></details>
+<details><summary>Is the free VPN safe for banking and passwords?</summary><p>No. Volunteer server owners can see unencrypted traffic after their server, and many keep logs for about 2 weeks. Use these servers for browsing and testing only. For private everyday use, choose a trusted VPN provider's free plan instead.</p></details>
+<details><summary>What is the difference between the VPN and the web proxy?</summary><p>The VPN (server file + OpenVPN app) protects all apps on your device and lets you choose the country. The web proxy browser only fetches one web page through a proxy server, with no country choice. Never enter passwords into a proxied page.</p></details>
+
+<details><summary>How does the Prompt App Builder work?</summary><p>Type what you want, like “calculator app banao” or “weather app”. The builder creates the source files automatically (index.html, style.css, app.js), runs the app live in the preview phone, and lets you edit every line in the code editor. When it looks right, press Download APK — a real signed APK is built in your browser. It is free; the site is supported by ads.</p></details>
+<details><summary>Can I paste raw code or upload my source files?</summary><p>Yes. Paste raw HTML/CSS/JS into the editor — style and script parts are split into style.css and app.js automatically. Or press “Open raw code / source files / ZIP” and choose your files: the entry file (index.html or similar) is found automatically, CSS/JS/images are linked in, and the app runs in the preview phone. Errors show in the builder log and common mistakes can be fixed with the Auto-fix button, live on this page.</p></details>
+<details><summary>Is the downloaded APK real? Can I publish it on Play Store?</summary><p>Yes, it is a real installable APK: your web app inside an Android WebView shell, signed with APK Signature Scheme v2, target Android 16, Android 7 and newer. Install it directly on a phone for testing and sharing. For Google Play Store, Google requires your own Play app signing, a developer account and store review, so treat this APK as your test/share build and keep the source ZIP for a full Play release.</p></details>
+<details><summary>Is my prompt or code uploaded anywhere?</summary><p>No. The builder, editor, preview and APK signing all run inside your browser. Your signing key is stored only in this browser (localStorage) so updates keep working. Nothing about your app is sent to our server — we do not even have one for this.</p></details>
 </section>
 
 <section id="privacy">
 <div class="card">
 <h2>🔒 Privacy</h2>
-<p>Your APK file never leaves your device. This page has no account system and stores nothing about your file. Ads on this page are served by Google AdSense, which may use cookies as described in Google's advertising policies. You can block cookies in your browser settings and the tester will still work.</p>
+<p>Your APK file, prompt and code never leave your device. This page has no account system; the only thing stored is your APK signing key in this browser's localStorage, so your app updates keep the same signature. The Free VPN section loads the public server list from VPN Gate (or its public mirror), the IP checker asks ipapi.co / ipify what your public IP is, and the web proxy sends only the website address you type to a public proxy service (AllOrigins) so it can fetch that page — never type passwords there. Ads on this page are served by Google AdSense, which may use cookies as described in Google's advertising policies. You can block cookies in your browser settings and the tester will still work.</p>
 </div>
 </section>
 </div>
@@ -341,7 +495,7 @@ async function testApk(file){
   const zip=parseZip(buf);
   const names=zip.entries.map(e=>e.name);
   const rep={file:file.name,bytes:file.size,entries:names.length,
-    signed:names.some(n=>n.startsWith("META-INF/")&&/\.(RSA|DSA|EC)$/.test(n)),
+    signed:names.some(n=>n.startsWith("META-INF/")&&/\.(RSA|DSA|EC)$/.test(n))||new TextDecoder("latin1").decode(new Uint8Array(buf)).includes("APK Sig Block 42"),
     nativeLibs:names.filter(n=>n.startsWith("lib/")).slice(0,10),
     assets:names.filter(n=>n.startsWith("assets/")).length};
   const man=zip.entries.find(e=>e.name==="AndroidManifest.xml");
@@ -361,7 +515,7 @@ async function testApk(file){
     }
   }
   lastReport=rep;renderReport(rep);
-  if(html){showScreen(html);log("📱 App screen opened in the test phone. Tap buttons or press Auto-test.","ok");}
+  if(html){showScreen(html);log("📱 App screen opened in the test phone. Tap buttons, press Auto-test, or Edit this app code live above.","ok");}
   else{
     $("screen").srcdoc="<body style='font-family:sans-serif;padding:24px;text-align:center;color:#334155'>"
       +"<h2>Native app</h2><p>This APK has no HTML/WebView screen, so the screen cannot run in a browser.</p>"
@@ -450,8 +604,765 @@ $("btnDownload").onclick=()=>{
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([reportText()],{type:"text/plain"}));
  a.download="apk-test-report.txt";a.click();};
+/* ---------- Free VPN (VPN Gate live volunteer servers) + web proxy ---------- */
+let vpnServers=[],vpnShown=[],vpnLoaded=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function flagEmoji(code){
+ if(!/^[A-Za-z]{2}$/.test(code||""))return "🌍";
+ return code.toUpperCase().replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));
+}
+function fetchTimeout(url,ms){
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||20000);
+ return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(t));
+}
+function splitLimit(line,n){ /* split on first n-1 commas only (VPN Gate Message field may contain commas) */
+ const out=[];let rest=line;
+ for(let i=0;i<n-1;i++){const j=rest.indexOf(",");if(j<0)break;out.push(rest.slice(0,j));rest=rest.slice(j+1);}
+ out.push(rest);return out;
+}
+function parseVpnGateCsv(text){
+ const servers=[];
+ for(const line of String(text).split(/\r?\n/)){
+  if(!line||line.startsWith("*")||line.startsWith("#"))continue;
+  const p=splitLimit(line,14); /* fields 0-12 fixed; rest is Message,Config (Message may contain commas, base64 never does) */
+  if(p.length<14)continue;
+  const rest=p[13],cut=rest.lastIndexOf(",");
+  if(cut<0)continue;
+  const config=rest.slice(cut+1).trim();
+  if(config.length<100)continue;
+  servers.push({hostname:p[0],ip:p[1],score:+p[2]||0,ping_ms:+p[3]||0,speed_bps:+p[4]||0,
+   country_name:p[5],country_code:p[6],num_vpn_sessions:+p[7]||0,openvpn_config_base64:config});
+ }
+ return servers;
+}
+async function loadVpnServers(){
+ const st=$("vpnStatus");st.textContent="⏳ Loading live free servers…";
+ const sources=[
+  {name:"VPN Gate public mirror (updated hourly)",url:"https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@latest/data/servers.json",kind:"json"},
+  {name:"VPN Gate official list",url:"https://www.vpngate.net/api/iphone/",kind:"csv"},
+  {name:"VPN Gate official list via public proxy",url:"https://api.allorigins.win/raw?url="+encodeURIComponent("https://www.vpngate.net/api/iphone/"),kind:"csv"}
+ ];
+ let lastErr=null;
+ for(const src of sources){
+  try{
+   const r=await fetchTimeout(src.url,25000);
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   let servers;
+   if(src.kind==="json"){const j=await r.json();servers=(j.servers||[]).filter(s=>s.openvpn_config_base64);}
+   else servers=parseVpnGateCsv(await r.text());
+   if(!servers.length)throw new Error("empty server list");
+   vpnServers=servers;vpnLoaded=true;
+   const countries={};
+   servers.forEach(s=>{const k=s.country_code||s.country_name;
+     if(!countries[k])countries[k]={code:s.country_code,name:s.country_name,count:0};
+     countries[k].count++;});
+   const list=Object.values(countries).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+   const sel=$("vpnCountry"),keep=sel.value;
+   sel.innerHTML='<option value="">🌍 All countries ('+servers.length+' servers)</option>'
+    +list.map(c=>'<option value="'+esc(c.code||c.name)+'">'+flagEmoji(c.code)+" "+esc(c.name)+" ("+c.count+")</option>").join("");
+   if(keep)sel.value=keep;
+   st.textContent="✅ "+servers.length+" live free servers in "+list.length+" countries — source: "+src.name+". Pick a country, download a server file, connect in OpenVPN.";
+   renderVpnServers();return;
+  }catch(e){lastErr=e;}
+ }
+ st.innerHTML='❌ Could not load the live list right now ('+esc(lastErr&&lastErr.message||"network error")
+  +'). Try again in a minute, or open the official list: <a href="https://www.vpngate.net/en/" target="_blank" rel="noopener">vpngate.net</a>';
+}
+function renderVpnServers(){
+ const code=$("vpnCountry").value;
+ vpnShown=vpnServers.filter(s=>!code||s.country_code===code||s.country_name===code)
+   .slice().sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,30);
+ if(!vpnShown.length){$("vpnList").innerHTML="<p>No live server for this country right now. Load again later, or pick another country.</p>";return;}
+ $("vpnList").innerHTML=vpnShown.map((s,i)=>{
+  const mbps=s.speed_bps?((s.speed_bps/1000000).toFixed(0)+" Mbps"):"speed ?";
+  return '<div class="server"><div class="flag">'+flagEmoji(s.country_code)+'</div>'
+   +'<div class="meta"><b>'+esc(s.country_name)+'</b> — '+esc(s.hostname)
+   +'<div class="sub">IP '+esc(s.ip)+' • ping '+(s.ping_ms||"?")+' ms • '+mbps+' • '+(s.num_vpn_sessions||0)+' people connected</div></div>'
+   +'<button class="btn green" data-vpn-dl="'+i+'">⬇ Download .ovpn</button></div>';
+ }).join("");
+ document.querySelectorAll("[data-vpn-dl]").forEach(b=>b.onclick=()=>downloadOvpn(vpnShown[+b.dataset.vpnDl]));
+}
+function downloadOvpn(s){
+ if(!s)return;
+ try{
+  const text=atob(s.openvpn_config_base64);
+  if(!/remote\s+\S+/.test(text))throw new Error("bad config");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/x-openvpn-profile"}));
+  a.download=((s.country_name||"vpn")+"-"+(s.hostname||"server")).replace(/[^a-z0-9-]+/gi,"-")+".ovpn";
+  a.click();
+  $("vpnStatus").textContent="✅ Downloaded "+a.download+" ("+s.country_name+"). Now open the OpenVPN app → Import → choose this file → Connect. Username/password if asked: vpn / vpn";
+ }catch(e){$("vpnStatus").textContent="❌ This server file could not be prepared. Please download another server.";}
+}
+$("btnVpnLoad").onclick=loadVpnServers;
+$("vpnCountry").onchange=renderVpnServers;
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!vpnLoaded){io.disconnect();loadVpnServers();}},{rootMargin:"200px"});
+ io.observe($("vpn"));
+}
+$("btnIp").onclick=async()=>{
+ const el=$("ipResult");el.textContent="⏳ Checking…";
+ try{
+  const r=await fetchTimeout("https://ipapi.co/json/",12000);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();
+  el.innerHTML="🌐 Your IP: <b>"+esc(j.ip)+"</b> • "+flagEmoji(j.country_code)+" "+esc(j.country_name||"")
+   +(j.city?" • "+esc(j.city):"")+(j.org?" • "+esc(j.org):"")
+   +"<br><span style='color:#93a5c0;font-weight:400'>Connect the VPN, then check again — IP and country should change.</span>";
+ }catch(e){
+  try{
+   const r2=await fetchTimeout("https://api.ipify.org?format=json",12000);
+   const j2=await r2.json();
+   el.innerHTML="🌐 Your IP: <b>"+esc(j2.ip)+"</b> (country lookup was blocked; connect the VPN and check again — the IP should change).";
+  }catch(e2){el.textContent="❌ IP check failed right now. Please try again.";}
+ }
+};
+function proxyTarget(raw){
+ let u=String(raw||"").trim();
+ if(!u)return null;
+ if(!/^https?:\/\//i.test(u))u="https://"+u;
+ let url;try{url=new URL(u);}catch(e){return null;}
+ const h=url.hostname.toLowerCase();
+ if(h==="localhost"||h.endsWith(".local")||/^127\./.test(h)||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h))return null;
+ return url.href;
+}
+$("btnProxy").onclick=async()=>{
+ const st=$("proxyStatus"),target=proxyTarget($("proxyUrl").value);
+ if(!target){st.textContent="❌ Please type a valid public website address, like example.com";return;}
+ st.textContent="⏳ Opening "+target+" through the proxy…";
+ const attempts=[
+  {name:"AllOrigins proxy",url:"https://api.allorigins.win/raw?url="+encodeURIComponent(target),wrap:false},
+  {name:"AllOrigins proxy (backup)",url:"https://api.allorigins.win/get?url="+encodeURIComponent(target),wrap:true}
+ ];
+ let lastErr=null;
+ for(const a of attempts){
+  try{
+   const r=await fetchTimeout(a.url,30000);
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   let html=a.wrap?((await r.json()).contents||""):await r.text();
+   if(!html||html.length<20)throw new Error("empty page");
+   if(!/<base\s/i.test(html))html=html.replace(/<head([^>]*)>/i,'<head$1><base href="'+esc(target)+'">');
+   if(!/<base\s/i.test(html))html='<base href="'+esc(target)+'">'+html;
+   $("proxyFrame").srcdoc=html;
+   st.textContent="✅ Opened through "+a.name+". The website saw the proxy's IP, not yours. Never type passwords here.";
+   return;
+  }catch(e){lastErr=e;}
+ }
+ st.innerHTML='❌ The proxy could not open this site ('+esc(lastErr&&lastErr.message||"error")
+  +'). Some sites block proxies. For a chosen country and all apps, use the free VPN servers above.';
+};
+$("proxyUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnProxy").click();});
+
 $("screen").srcdoc="<body style='font-family:sans-serif;padding:24px;text-align:center;color:#475569'>"
  +"<h2>📱 Test Phone</h2><p>Drop an APK above.<br>Your app screen will open here.</p></body>";
+</script>
+
+<script>
+"use strict";
+/* APK Test Lab in-browser APK builder: ZIP (stored) + X.509 self-signed cert + APK Signature Scheme v2.
+   Runs fully in the visitor browser. No server, no upload. */
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(data){let c=0xFFFFFFFF;for(let i=0;i<data.length;i++)c=CRC_TABLE[(c^data[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function concatBytes(parts){let n=0;for(const p of parts)n+=p.length;const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}return out;}
+function u16le(v){return new Uint8Array([v&255,(v>>8)&255]);}
+function u32le(v){return new Uint8Array([v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255]);}
+function u64le(v){const b=new Uint8Array(8);let x=BigInt(v);for(let i=0;i<8;i++){b[i]=Number(x&255n);x>>=8n;}return b;}
+function lenPrefixed(data){return concatBytes([u32le(data.length),data]);}
+const textEnc=new TextEncoder();
+function b64ToBytes(b64){const bin=atob(b64);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
+function bytesToB64(bytes){let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s);}
+
+/* ZIP with stored (uncompressed) entries, data aligned to 4 bytes (zipalign-compatible) */
+function buildZipParts(entries){
+  const locals=[],centrals=[];let offset=0;
+  const dosTime=0,dosDate=0x21; /* 1980-01-01 */
+  for(const e of entries){
+    const name=textEnc.encode(e.name),data=e.data,crc=crc32(data);
+    let headerLen=30+name.length;
+    let pad=(4-((offset+headerLen)%4))%4;
+    let extra=new Uint8Array(0);
+    if(pad>0){ /* Android alignment extra field 0xd935; need at least 4 bytes for the field header */
+      let total=pad; if(total<4)total+=4;
+      extra=new Uint8Array(total);extra[0]=0x35;extra[1]=0xd9;
+      const vlen=total-4;extra[2]=vlen&255;extra[3]=(vlen>>8)&255;
+    }
+    const local=concatBytes([
+      u32le(0x04034b50),u16le(20),u16le(0x0800),u16le(0),u16le(dosTime),u16le(dosDate),
+      u32le(crc),u32le(data.length),u32le(data.length),u16le(name.length),u16le(extra.length),
+      name,extra,data]);
+    const central=concatBytes([
+      u32le(0x02014b50),u16le(20),u16le(20),u16le(0x0800),u16le(0),u16le(dosTime),u16le(dosDate),
+      u32le(crc),u32le(data.length),u32le(data.length),u16le(name.length),u16le(0),u16le(0),
+      u16le(0),u16le(0),u32le(0),u32le(offset),name]);
+    locals.push(local);centrals.push(central);offset+=local.length;
+  }
+  const cd=concatBytes(centrals);
+  function eocd(cdOffset){
+    return concatBytes([u32le(0x06054b50),u16le(0),u16le(0),u16le(entries.length),u16le(entries.length),
+      u32le(cd.length),u32le(cdOffset),u16le(0)]);
+  }
+  return {locals:concatBytes(locals),cd,eocd,cdOffset:offset};
+}
+
+/* ---- minimal ASN.1 DER for a self-signed X.509 certificate ---- */
+function derLen(n){if(n<128)return new Uint8Array([n]);const b=[];while(n>0){b.unshift(n&255);n>>=8;}return new Uint8Array([0x80|b.length,...b]);}
+function tlv(tag,content){return concatBytes([new Uint8Array([tag]),derLen(content.length),content]);}
+function derSeq(...parts){return tlv(0x30,concatBytes(parts));}
+function derSet(...parts){return tlv(0x31,concatBytes(parts));}
+function derOid(bytes){return tlv(0x06,new Uint8Array(bytes));}
+function derInt(bytes){let b=bytes.slice();while(b.length>1&&b[0]===0&&(b[1]&0x80)===0)b=b.slice(1);if(b[0]&0x80)b=[0,...b];return tlv(0x02,new Uint8Array(b));}
+function derUtf8(s){return tlv(0x0c,textEnc.encode(s));}
+function derPrintable(s){return tlv(0x13,textEnc.encode(s));}
+function derUtcTime(d){
+  const p=n=>String(n).padStart(2,"0");
+  const s=p(d.getUTCFullYear()%100)+p(d.getUTCMonth()+1)+p(d.getUTCDate())+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+"Z";
+  return tlv(0x17,textEnc.encode(s));
+}
+function derName(cn){
+  const rdn=(oid,val)=>derSet(derSeq(derOid(oid),val));
+  return derSeq(
+    rdn([0x55,0x04,0x06],derPrintable("IN")),
+    rdn([0x55,0x04,0x0a],derUtf8("APK Test Lab")),
+    rdn([0x55,0x04,0x03],derUtf8(cn)));
+}
+const ALG_SHA256_RSA=derSeq(derOid([0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x0b]),tlv(0x05,new Uint8Array(0)));
+async function sha256(data){return new Uint8Array(await crypto.subtle.digest("SHA-256",data));}
+async function makeSigningIdentity(saved){
+  let keyPair,cert,spki;
+  if(saved&&saved.priv&&saved.pub&&saved.cert){
+    const priv=await crypto.subtle.importKey("jwk",saved.priv,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},true,["sign"]);
+    const pub=await crypto.subtle.importKey("jwk",saved.pub,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},true,["verify"]);
+    keyPair={privateKey:priv,publicKey:pub};cert=b64ToBytes(saved.cert);
+    spki=new Uint8Array(await crypto.subtle.exportKey("spki",pub));
+    return {keyPair,cert,spki,saved};
+  }
+  keyPair=await crypto.subtle.generateKey(
+    {name:"RSASSA-PKCS1-v1_5",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},
+    true,["sign","verify"]);
+  spki=new Uint8Array(await crypto.subtle.exportKey("spki",keyPair.publicKey));
+  const serial=new Uint8Array(8);crypto.getRandomValues(serial);serial[0]&=0x7f;if(serial[0]===0)serial[0]=1;
+  const now=new Date(Date.now()-86400000);
+  const later=new Date(Date.UTC(2049,0,1));
+  const name=derName("APK Test Lab Builder");
+  const tbs=derSeq(
+    tlv(0xa0,derInt([2])),
+    derInt([...serial]),
+    ALG_SHA256_RSA,
+    name,
+    derSeq(derUtcTime(now),derUtcTime(later)),
+    name,
+    spki);
+  const sig=new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5",keyPair.privateKey,tbs));
+  cert=derSeq(tbs,ALG_SHA256_RSA,tlv(0x03,concatBytes([new Uint8Array([0]),sig])));
+  const out={priv:await crypto.subtle.exportKey("jwk",keyPair.privateKey),
+             pub:await crypto.subtle.exportKey("jwk",keyPair.publicKey),
+             cert:bytesToB64(cert)};
+  return {keyPair,cert,spki,saved:out};
+}
+
+/* ---- APK Signature Scheme v2 ---- */
+async function contentDigest(sections){
+  const CHUNK=1048576,digests=[];
+  for(const sec of sections){
+    for(let off=0;off<sec.length||off===0;off+=CHUNK){
+      const chunk=sec.subarray(off,Math.min(sec.length,off+CHUNK));
+      digests.push(await sha256(concatBytes([new Uint8Array([0xa5]),u32le(chunk.length),chunk])));
+      if(sec.length===0)break;
+    }
+  }
+  return sha256(concatBytes([new Uint8Array([0x5a]),u32le(digests.length),...digests]));
+}
+async function signApkV2(entries,identity){
+  const zip=buildZipParts(entries);
+  const ALG=0x0103; /* SHA2-256 with RSA PKCS#1 v1.5 */
+  /* digest over: contents before signing block, central directory, EOCD (CD offset -> signing block) */
+  const digest=await contentDigest([zip.locals,zip.cd,zip.eocd(zip.cdOffset)]);
+  const digestRecord=concatBytes([u32le(ALG),lenPrefixed(digest)]);
+  const signedData=concatBytes([
+    lenPrefixed(lenPrefixed(digestRecord)),
+    lenPrefixed(lenPrefixed(identity.cert)),
+    lenPrefixed(new Uint8Array(0))]);
+  const signature=new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5",identity.keyPair.privateKey,signedData));
+  const sigRecord=concatBytes([u32le(ALG),lenPrefixed(signature)]);
+  const signerInner=concatBytes([lenPrefixed(signedData),lenPrefixed(lenPrefixed(sigRecord)),lenPrefixed(identity.spki)]);
+  const v2Value=lenPrefixed(lenPrefixed(signerInner)); /* sequence of length-prefixed signers, each signer length-prefixed */
+  const pair=concatBytes([u64le(4+v2Value.length),u32le(0x7109871a),v2Value]);
+  const blockSize=pair.length+24; /* pair + trailing size(8) + magic(16); leading size field not counted in itself? spec: size excludes first 8 bytes */
+  const signingBlock=concatBytes([u64le(blockSize),pair,u64le(blockSize),textEnc.encode("APK Sig Block 42")]);
+  const finalCdOffset=zip.cdOffset+signingBlock.length;
+  return concatBytes([zip.locals,signingBlock,zip.cd,zip.eocd(finalCdOffset)]);
+}
+
+</script>
+<script>
+"use strict";
+/* ===== APK Test Lab: Prompt App Builder + Raw Code Live Editor =====
+   Prompt -> source files auto-created (index.html / style.css / app.js)
+   Raw code / source files / ZIP -> entry file auto-found, split into tabs
+   Live preview in phone frame, error log, auto-fix, real signed APK download.
+   Everything runs in the visitor browser. Free, supported by ads. */
+const BLD_TEMPLATE={
+ manifest:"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AwEQABgAAAADAAAA//////////8jAAAAAgEQADgAAAAEAAAA//////////8iAAAAFAAUAAEAAAAAAAAAHAAAAAMAAAAXAAAACAAAAxcAAAADARAAGAAAAAQAAAD//////////yIAAAACARAAOAAAAAUAAAD//////////yIAAAAUABQAAQAAAAAAAAAcAAAAAwAAABYAAAAIAAADFgAAAAMBEAAYAAAABQAAAP//////////IgAAAAIBEACIAAAABgAAAP//////////GAAAABQAFAAFAAAAAAAAABwAAAAAAAAA/////wgAAAEuAgMBHAAAAAEAAAAQAAAACAAAAxAAAAAcAAAAAgAAAP////8IAAABAAABfxwAAAAKAAAA/////wgAABL/////HAAAAAsAAAD/////CAAAEv////8CARAAYAAAAAcAAAD//////////xIAAAAUABQAAwAAAAAAAAAcAAAAAwAAABsAAAAIAAADGwAAABwAAAAEAAAA/////wgAABL/////HAAAAAUAAAD/////CAAAEaAEAAACARAAJAAAAAgAAAD//////////x0AAAAUABQAAAAAAAAAAAACARAAOAAAAAgAAAD//////////xEAAAAUABQAAQAAAAAAAAAcAAAAAwAAABQAAAAIAAADFAAAAAMBEAAYAAAACAAAAP//////////EQAAAAIBEAA4AAAACAAAAP//////////GQAAABQAFAABAAAAAAAAABwAAAADAAAAFQAAAAgAAAMVAAAAAwEQABgAAAAIAAAA//////////8ZAAAAAwEQABgAAAAIAAAA//////////8dAAAAAwEQABgAAAAHAAAA//////////8SAAAAAwEQABgAAAAGAAAA//////////8YAAAAAwEQABgAAAACAAAA//////////8eAAAAAQEQABgAAAACAAAA/////xMAAAAcAAAA",
+ dex:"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b2lkL29zL0J1bmRsZTsAE0xhbmRyb2lkL3ZpZXcvVmlldzsAJUxhbmRyb2lkL3ZpZXcvVmlld0dyb3VwJExheW91dFBhcmFtczsAIExhbmRyb2lkL3dlYmtpdC9XZWJDaHJvbWVDbGllbnQ7ACNMYW5kcm9pZC93ZWJraXQvV2ViUmVzb3VyY2VSZXF1ZXN0OwAcTGFuZHJvaWQvd2Via2l0L1dlYlNldHRpbmdzOwAYTGFuZHJvaWQvd2Via2l0L1dlYlZpZXc7AB5MYW5kcm9pZC93ZWJraXQvV2ViVmlld0NsaWVudDsAI0xjb20vYXBrdGVzdGxhYi9hcHAvTWFpbkFjdGl2aXR5JDE7ACFMY29tL2Fwa3Rlc3RsYWIvYXBwL01haW5BY3Rpdml0eTsAI0xkYWx2aWsvYW5ub3RhdGlvbi9FbmNsb3NpbmdNZXRob2Q7AB5MZGFsdmlrL2Fubm90YXRpb24vSW5uZXJDbGFzczsAFUxqYXZhL2xhbmcvRXhjZXB0aW9uOwASTGphdmEvbGFuZy9TdHJpbmc7ABFNYWluQWN0aXZpdHkuamF2YQABVgADVklJAAJWTAADVkxMAAJWWgABWgACWkwAA1pMTAALYWNjZXNzRmxhZ3MAGmFuZHJvaWQuaW50ZW50LmFjdGlvbi5WSUVXAAVibG9iOgAJY2FuR29CYWNrAAVkYXRhOgAHZmlsZTovLwAgZmlsZTovLy9hbmRyb2lkX2Fzc2V0L2luZGV4Lmh0bWwAC2dldFNldHRpbmdzAAZnZXRVcmwABmdvQmFjawAHaHR0cDovLwAIaHR0cHM6Ly8AB2xvYWRVcmwABG5hbWUADW9uQmFja1ByZXNzZWQACG9uQ3JlYXRlAAVwYXJzZQAVc2V0QWxsb3dDb250ZW50QWNjZXNzABJzZXRBbGxvd0ZpbGVBY2Nlc3MADnNldENvbnRlbnRWaWV3ABRzZXREb21TdG9yYWdlRW5hYmxlZAAUc2V0SmF2YVNjcmlwdEVuYWJsZWQAD3NldExheW91dFBhcmFtcwAXc2V0TG9hZFdpdGhPdmVydmlld01vZGUAI3NldE1lZGlhUGxheWJhY2tSZXF1aXJlc1VzZXJHZXN0dXJlABJzZXRVc2VXaWRlVmlld1BvcnQAEnNldFdlYkNocm9tZUNsaWVudAAQc2V0V2ViVmlld0NsaWVudAAYc2hvdWxkT3ZlcnJpZGVVcmxMb2FkaW5nAA1zdGFydEFjdGl2aXR5AApzdGFydHNXaXRoAAZ0aGlzJDAACHRvU3RyaW5nAAV2YWx1ZQADd2ViAJwBfn5EOHsiYmFja2VuZCI6ImRleCIsImNvbXBpbGF0aW9uLW1vZGUiOiJkZWJ1ZyIsImhhcy1jaGVja3N1bXMiOmZhbHNlLCJtaW4tYXBpIjoxLCJzaGEtMSI6ImE3YWQxOGE3MDQ2MGI3OTlkMDQ4MmU0OTdjMTA5YTc1YmY3ZjkxZGUiLCJ2ZXJzaW9uIjoiOC4xMC45LWRldiJ9AAIPAUAaHQIQAh8EACweAAEBAQCQIBmAgATMCRoBmAgAAQECAQIbgYAE6AkcAYAKAQS8CgAAAAAAAgAAAIwLAACSCwAAxAsAAAAAAAAAAAAAAAAAABAAAAAAAAAAAQAAAAAAAAABAAAAQwAAAHAAAAACAAAAFQAAAHwBAAADAAAAFAAAANABAAAEAAAAAgAAAMACAAAFAAAAIQAAANACAAAGAAAAAgAAANgDAAABIAAABQAAABgEAAADIAAABQAAAPIFAAABEAAADQAAACgGAAACIAAAQwAAAJAGAAAEIAAAAgAAAIwLAAAAIAAAAgAAAJoLAAADEAAAAgAAAMALAAAGIAAAAQAAANALAAAAEAAAAQAAAOALAAA=",
+ arsc:"AgAMAFACAAABAAAAAQAcAEgAAAABAAAAAAAAAAABAAAgAAAAAAAAAAAAAAAlJXJlcy9taXBtYXAteHh4aGRwaS12NC9pY19sYXVuY2hlci5wbmcAAAIgAfwBAAB/AAAAYwBvAG0ALgBhAHAAawB0AGUAcwB0AGwAYQBiAC4AYQAwADAAMAAwADAAMAAwADAAMAAwADAAMAAwADAAMAAwADAAMAAwADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABAAAAAAAAUAEAAAAAAAAAAAAAAQAcADAAAAABAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAGAG0AaQBwAG0AYQBwAAAAAQAcADAAAAABAAAAAAAAAAABAAAgAAAAAAAAAAAAAAALC2ljX2xhdW5jaGVyAAAAAgIQABQAAAABAAEAAQAAAAAAAAABAlQAaAAAAAEAAAABAAAAWAAAAEAAAAAAAAAAAAAAAAAAgAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAADAAAAAA==",
+ icon:"iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFB0lEQVR42u3dO44UWRBG4ayHhIvJFhAeVuFiMIIlYI8/DOyC4TGrYAOogcbA7bTwEFvAxB0jxRgjRqihKao6HzciviPhQBnUzT/uichXrda/n33pgKKsLQEqs+1WFgEMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAA7TD8PfOUd/D5kFf5ruu1n/kfy2K0CuGiwvgQd4CGJ4L/miF8GfOQlgLPyqv57pbdV22P8I/YREky0o6AwzPhN/6HjIDPMwzAwxPf+3gXL12Q5Iv4POnD782EzzqFUCk8Av9+MWQoQhSzADCPw371m14ujMDLL7zPxH+RYvgSeyZIPWVYOEfbx1/2g4FzlBoAwx/7YS/gc3kZ8eBAez8NUwQNEfuBkVpwp4FGh674NVUO/p45yyQ9qf2LGAGQG0CZskMgNKUN8D1F+/Lh+Dj/ZtlDbAVfHxdi9EKIVQLFPU+DuFvb1NwFsjOb30YoFkDCP/E68QAAAM0aQC7/wzrxQBALFwJxni4EgwwABiAAQAGAAMwAMAAYAAGABgADMAAAAOAARgAYAAwAAMASxRAwWeCs3N2+8pyBvA8AFoI/2JFwAAMUNYEDIDWAn92+wobMIDdfpYiYAC03OowAQMolimLgAEQIdDmAgawm09hAwZApFbm1rt/yq+je4EwrgHCtUCw+zMAhJ8BUAA7PwOU3v3NAAyg9QEDCD8DMIC+nwEYQN/PAND6MACEnwEABoDdnwEg/AyAaCwafgbA0rs/Di0AT4Q1EdIUrY8nwmrs0GMXgb6fAZo3wPmQttSuNBN+BqjVm49RBPp+BmjaAFO+cS1d68MANc/KHPtuHn0/AzRrgEMDqpVhgHI7/5zGsPszwCwGmPpta6nDzwDxGSNcU7ZDdn4GmHwGmKoI0s8JDMAEFwVe398m7gbdE7hW3sAcIvzuBmUCfb8ZIN29QAJoBmCChYpA8TFAM88DzB3GcOFnACYAA6T/jbA5iiBkoTEAE7AMA5T5lcgpgho6/AzABGCAcr8TPFYRhC8mBmACJmGAsr8Uf2yI04SfAWAnZ4CyBjikCL5+JlXBBMzR1h4wbRGcvx3628CzxfJ4HkBLNK4BwrVAAAMADAAwAMAAAAMADAAwAMAAAAMADBCSj/dvCqj1YgAwQNkZgAWs0/cFUOx5AEUw4fp4IswOZ13MAKEO9vUX7wV/rOCvIhaAg2/rL4yzQBgPZ4EABgADMADAAGAABgAYAAzAAAADgAEYAGAAMAADAAxQkM+fPnz3d1ev3WCA2QsAiwf//L+FLwQGwKHhP/+5kEVgBsBlw3/s58EAacIf1gQMADAARmxlQlmAAQAGQFUYAGCAxXtuF5IWmmkYYD42L/sQ/8/LFmOUYo5yPMwA0P9nnwFau4p67C7e2u6f8ep03LdDr7puc9KnLYJI4d+c9GEzlPosUNQisPPP2LmtT86+RP8Sw71duEEyyvMA+8K/edUrAEVQ06DRw/9fAbzKUQBd13XD3V3IFiNiu7N53af4vqkK4JAiwPFkCX/XBT8L9MMzQ296CZ0y/G/6VHlZpz1IsK4VDfC/CU4VwajhP+1T5mSb/qB1XTf8Zi647BpmZbU+zTUE7x2S7yiGvaF/W8eeWwcXlXE3KErjiTAwAMAAAAMADAAwAMAAAAMADAAwAMAAAAMADAAwAMAAAAMADAAwAMAAQAD+BcW2kzaRCjaoAAAAAElFTkSuQmCC"
+};
+const bldFiles={"index.html":"","style.css":"","app.js":""};
+let bldTab="index.html",bldAppName="",bldErrors=[];
+const BLD_BASE_CSS="*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#f8fafc;padding:20px}"
++"h1{font-size:28px;margin:6px 0 4px}.sub{color:#94a3b8;margin:0 0 18px}"
++".card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:14px}"
++"button{background:#0284c7;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%}"
++"button:active{transform:scale(.98)}input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #475569;background:#0b1220;color:#fff;font-size:16px;margin-bottom:10px}"
++".row{display:flex;gap:10px}.row>*{flex:1}.big{font-size:40px;text-align:center;font-weight:800;padding:14px}"
++"li{margin:8px 0;font-size:17px}.done{text-decoration:line-through;color:#64748b}.muted{color:#94a3b8;font-size:14px}";
+function bldEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function bldTitleFromPrompt(p){
+  const clean=String(p||"").replace(/\b(make|build|create|banao|banana|app|application|please|ek|mujhe|mere|liye|for|me|a|an|the)\b/gi," ")
+    .replace(/[^a-zA-Z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const words=(clean||"My App").split(" ").slice(0,4);
+  return words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+}
+function bldPage(title,body,js){
+  return {html:'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    +'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+bldEsc(title)+'</title>\n</head>\n<body>\n'
+    +body+'\n</body>\n</html>\n',
+    css:BLD_BASE_CSS,js:js||""};
+}
+function bldGenerateFromPrompt(prompt){
+  const p=String(prompt||"").toLowerCase();
+  const title=bldTitleFromPrompt(prompt);
+  const has=(...words)=>words.some(w=>p.includes(w));
+  if(has("calculat","hisaab","hisab"))
+    return bldPage(title,'<h1>🧮 '+bldEsc(title)+'</h1><p class="sub">Tap numbers, then =</p><div class="card"><div class="big" id="disp">0</div>'
+      +'<div id="keys"></div></div>',
+      "let expr='';const d=document.getElementById('disp');const keys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'];"
+      +"const box=document.getElementById('keys');box.style.display='grid';box.style.gridTemplateColumns='repeat(4,1fr)';box.style.gap='8px';"
+      +"keys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{"
+      +"if(k==='C')expr='';else if(k==='='){try{expr=String(Function('return ('+expr+')')())}catch(e){expr='Error'}}else expr+=k;"
+      +"d.textContent=expr||'0'};box.appendChild(b)});");
+  if(has("todo","to-do","task","shopping","list","habit","reminder","kaam"))
+    return bldPage(title,'<h1>✅ '+bldEsc(title)+'</h1><p class="sub">Add items. Tap an item to finish it. Saved on this device.</p>'
+      +'<div class="card"><input id="inp" placeholder="Type here..."><button id="add">Add</button><ul id="list"></ul></div>',
+      "let items=JSON.parse(localStorage.getItem('items')||'[]');const list=document.getElementById('list');"
+      +"function save(){localStorage.setItem('items',JSON.stringify(items))}"
+      +"function render(){list.innerHTML='';items.forEach((t,i)=>{const li=document.createElement('li');li.textContent=t.text;"
+      +"if(t.done)li.className='done';li.onclick=()=>{items[i].done=!items[i].done;save();render()};list.appendChild(li)})}"
+      +"document.getElementById('add').onclick=()=>{const v=document.getElementById('inp').value.trim();if(!v)return;"
+      +"items.push({text:v,done:false});document.getElementById('inp').value='';save();render()};render();");
+  if(has("note","diary","likh"))
+    return bldPage(title,'<h1>📝 '+bldEsc(title)+'</h1><p class="sub">Your notes save automatically on this device.</p>'
+      +'<div class="card"><textarea id="note" rows="14" placeholder="Write your note..."></textarea><p class="muted" id="msg"></p></div>',
+      "const n=document.getElementById('note');n.value=localStorage.getItem('note')||'';"
+      +"n.oninput=()=>{localStorage.setItem('note',n.value);document.getElementById('msg').textContent='Saved ✓ '+new Date().toLocaleTimeString()};");
+  if(has("quiz","question","sawal","exam","gk"))
+    return bldPage(title,'<h1>❓ '+bldEsc(title)+'</h1><p class="sub" id="score"></p><div class="card"><h2 id="q"></h2><div id="opts"></div><p id="msg"></p></div>',
+      "const Q=[{q:'What is 15% of 2000?',o:['150','300','450','200'],a:1},{q:'Capital of India?',o:['Mumbai','Kolkata','New Delhi','Chennai'],a:2},"
+      +"{q:'Water chemical formula?',o:['CO2','H2O','O2','NaCl'],a:1},{q:'How many days in a leap year?',o:['364','365','366','367'],a:2}];"
+      +"let i=0,score=0;function show(){if(i>=Q.length){document.getElementById('q').textContent='Finished! Score '+score+'/'+Q.length;"
+      +"document.getElementById('opts').innerHTML='';return}const cur=Q[i];document.getElementById('q').textContent=cur.q;"
+      +"document.getElementById('score').textContent='Question '+(i+1)+' of '+Q.length+' • Score '+score;"
+      +"const box=document.getElementById('opts');box.innerHTML='';cur.o.forEach((o,j)=>{const b=document.createElement('button');"
+      +"b.textContent=o;b.style.marginBottom='8px';b.onclick=()=>{if(j===cur.a){score++;document.getElementById('msg').textContent='Correct ✓'}"
+      +"else document.getElementById('msg').textContent='Wrong. Correct: '+cur.o[cur.a];i++;setTimeout(show,700)};box.appendChild(b)})}show();");
+  if(has("snake","saanp"))
+    return bldPage(title,'<h1>🐍 '+bldEsc(title)+'</h1><p class="sub">Use buttons or swipe. Score: <b id="sc">0</b></p>'
+      +'<canvas id="cv" width="320" height="320" style="width:100%;background:#020617;border-radius:14px"></canvas>'
+      +'<div class="row" style="margin-top:10px"><button data-d="left">◀</button><button data-d="up">▲</button><button data-d="down">▼</button><button data-d="right">▶</button></div>',
+      "const cv=document.getElementById('cv'),x=cv.getContext('2d');let s=[{x:8,y:8}],dir={x:1,y:0},food={x:12,y:8},score=0;"
+      +"const D={left:{x:-1,y:0},right:{x:1,y:0},up:{x:0,y:-1},down:{x:0,y:1}};"
+      +"document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const n=D[b.dataset.d];if(n.x!==-dir.x||n.y!==-dir.y)dir=n});"
+      +"setInterval(()=>{const h={x:s[0].x+dir.x,y:s[0].y+dir.y};"
+      +"if(h.x<0||h.y<0||h.x>15||h.y>15||s.some(p=>p.x===h.x&&p.y===h.y)){s=[{x:8,y:8}];score=0}"
+      +"else{s.unshift(h);if(h.x===food.x&&h.y===food.y){score++;food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)}}else s.pop()}"
+      +"document.getElementById('sc').textContent=score;x.fillStyle='#020617';x.fillRect(0,0,320,320);"
+      +"x.fillStyle='#f87171';x.fillRect(food.x*20,food.y*20,18,18);x.fillStyle='#4ade80';"
+      +"s.forEach(p=>x.fillRect(p.x*20,p.y*20,18,18))},180);");
+  if(has("tic","tac","xo game"))
+    return bldPage(title,'<h1>⭕ '+bldEsc(title)+'</h1><p class="sub" id="msg">Your turn (X)</p><div id="board"></div><br><button id="reset">Restart</button>',
+      "let b=Array(9).fill(''),over=false;const board=document.getElementById('board');"
+      +"board.style.display='grid';board.style.gridTemplateColumns='repeat(3,1fr)';board.style.gap='8px';"
+      +"const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];"
+      +"function win(v){return W.some(w=>w.every(i=>b[i]===v))}"
+      +"function render(){board.innerHTML='';b.forEach((v,i)=>{const btn=document.createElement('button');btn.textContent=v||'·';"
+      +"btn.style.fontSize='34px';btn.style.padding='22px 0';btn.onclick=()=>move(i);board.appendChild(btn)})}"
+      +"function move(i){if(over||b[i])return;b[i]='X';if(win('X')){over=true;msg('You win 🎉')}else if(b.every(v=>v)){over=true;msg('Draw')}"
+      +"else{const empty=b.map((v,j)=>v?'':j).filter(v=>v!=='');b[empty[Math.floor(Math.random()*empty.length)]]='O';"
+      +"if(win('O')){over=true;msg('Computer wins')}else msg('Your turn (X)')}render()}"
+      +"function msg(t){document.getElementById('msg').textContent=t}"
+      +"document.getElementById('reset').onclick=()=>{b=Array(9).fill('');over=false;msg('Your turn (X)');render()};render();");
+  if(has("stopwatch","timer","clock","ghadi"))
+    return bldPage(title,'<h1>⏱️ '+bldEsc(title)+'</h1><div class="card"><div class="big" id="t">00:00.0</div>'
+      +'<div class="row"><button id="start">Start</button><button id="stop">Stop</button><button id="reset">Reset</button></div></div>',
+      "let start=0,elapsed=0,timer=null;const t=document.getElementById('t');"
+      +"function fmt(ms){const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,d=Math.floor(ms/100)%10;"
+      +"return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d}"
+      +"document.getElementById('start').onclick=()=>{if(timer)return;start=Date.now()-elapsed;"
+      +"timer=setInterval(()=>{elapsed=Date.now()-start;t.textContent=fmt(elapsed)},100)};"
+      +"document.getElementById('stop').onclick=()=>{clearInterval(timer);timer=null};"
+      +"document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;elapsed=0;t.textContent='00:00.0'};");
+  if(has("expense","kharcha","money","budget","paisa"))
+    return bldPage(title,'<h1>💰 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="total">₹0</div>'
+      +'<input id="name" placeholder="Expense name"><input id="amt" type="number" placeholder="Amount ₹">'
+      +'<button id="add">Add expense</button><ul id="list"></ul></div>',
+      "let items=JSON.parse(localStorage.getItem('exp')||'[]');"
+      +"function render(){document.getElementById('total').textContent='₹'+items.reduce((a,b)=>a+b.amt,0);"
+      +"document.getElementById('list').innerHTML=items.map(i=>'<li>'+i.name+' — ₹'+i.amt+'</li>').join('');"
+      +"localStorage.setItem('exp',JSON.stringify(items))}"
+      +"document.getElementById('add').onclick=()=>{const n=document.getElementById('name').value.trim();"
+      +"const a=+document.getElementById('amt').value;if(!n||!a)return;items.push({name:n,amt:a});render()};render();");
+  if(has("bmi","weight","health","protein"))
+    return bldPage(title,'<h1>⚖️ '+bldEsc(title)+'</h1><div class="card"><label>Weight (kg)</label><input id="w" type="number" placeholder="60">'
+      +'<label>Height (cm)</label><input id="h" type="number" placeholder="165"><button id="go">Calculate BMI</button><div class="big" id="out"></div>'
+      +'<p class="muted">General information only, not medical advice.</p></div>',
+      "document.getElementById('go').onclick=()=>{const w=+document.getElementById('w').value,h=+document.getElementById('h').value/100;"
+      +"if(!w||!h)return;const bmi=w/(h*h);let cat=bmi<18.5?'Underweight':bmi<25?'Healthy range':bmi<30?'Overweight':'Obese range';"
+      +"document.getElementById('out').textContent=bmi.toFixed(1)+' — '+cat};");
+  if(has("weather","mausam","rain"))
+    return bldPage(title,'<h1>🌤️ '+bldEsc(title)+'</h1><p class="sub">Real weather from Open-Meteo. Internet needed.</p>'
+      +'<div class="card"><input id="city" placeholder="City name, e.g. Guwahati"><button id="go">Check weather</button><div id="out" style="margin-top:14px;font-size:18px"></div></div>',
+      "document.getElementById('go').onclick=async()=>{const c=document.getElementById('city').value.trim();const out=document.getElementById('out');"
+      +"if(!c)return;out.textContent='Loading...';try{"
+      +"const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(c)+'&count=1')).json();"
+      +"const place=g.results&&g.results[0];if(!place){out.textContent='City not found';return}"
+      +"const w=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m')).json();"
+      +"out.innerHTML='<b>'+place.name+', '+place.country+'</b><br>🌡️ '+w.current.temperature_2m+'°C<br>💧 Humidity '+w.current.relative_humidity_2m+'%<br>🌬️ Wind '+w.current.wind_speed_10m+' km/h';"
+      +"}catch(e){out.textContent='Could not load weather. Check internet.'}};");
+  if(has("password","otp","random"))
+    return bldPage(title,'<h1>🔐 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="out" style="font-size:24px;word-break:break-all"></div>'
+      +'<button id="go">Generate strong password</button><p class="muted">Made on this device only. Nothing is sent anywhere.</p></div>',
+      "function gen(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let s='';"
+      +"const r=new Uint32Array(16);crypto.getRandomValues(r);r.forEach(n=>s+=chars[n%chars.length]);"
+      +"document.getElementById('out').textContent=s}document.getElementById('go').onclick=gen;gen();");
+  if(has("draw","paint","drawing"))
+    return bldPage(title,'<h1>🎨 '+bldEsc(title)+'</h1><canvas id="cv" width="340" height="420" style="width:100%;background:#fff;border-radius:14px;touch-action:none"></canvas>'
+      +'<div class="row" style="margin-top:10px"><input type="color" id="col" value="#0284c7" style="padding:4px;height:48px"><button id="clear">Clear</button></div>',
+      "const cv=document.getElementById('cv'),x=cv.getContext('2d');let down=false;"
+      +"function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;"
+      +"return{x:(t.clientX-r.left)*cv.width/r.width,y:(t.clientY-r.top)*cv.height/r.height}}"
+      +"cv.addEventListener('pointerdown',e=>{down=true;const p=pos(e);x.beginPath();x.moveTo(p.x,p.y)});"
+      +"cv.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);x.strokeStyle=document.getElementById('col').value;"
+      +"x.lineWidth=4;x.lineCap='round';x.lineTo(p.x,p.y);x.stroke()});"
+      +"addEventListener('pointerup',()=>down=false);"
+      +"document.getElementById('clear').onclick=()=>x.clearRect(0,0,cv.width,cv.height);");
+  if(has("portfolio","website","profile","resume"))
+    return bldPage(title,'<h1>🌐 '+bldEsc(title)+'</h1><p class="sub">'+bldEsc(prompt)+'</p>'
+      +'<div class="card"><h2>About</h2><p>Write about yourself here. Edit this text in the Code Editor.</p></div>'
+      +'<div class="card"><h2>My work</h2><ul><li>Project one</li><li>Project two</li><li>Project three</li></ul></div>'
+      +'<div class="card"><h2>Contact</h2><button id="hi">Say hello</button><p id="msg"></p></div>',
+      "document.getElementById('hi').onclick=()=>document.getElementById('msg').textContent='Hello! Thanks for visiting 👋';");
+  if(has("login","sign in","account"))
+    return bldPage(title,'<h1>🔑 '+bldEsc(title)+'</h1><p class="sub">Demo login saved only on this device. Not real account security.</p>'
+      +'<div class="card"><input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password">'
+      +'<button id="go">Login / Create account</button><p id="msg"></p></div>',
+      "document.getElementById('go').onclick=()=>{const u=document.getElementById('user').value.trim(),p=document.getElementById('pass').value;"
+      +"const m=document.getElementById('msg');if(!u||!p){m.textContent='Type username and password';return}"
+      +"const saved=localStorage.getItem('demoUser');"
+      +"if(!saved){localStorage.setItem('demoUser',JSON.stringify({u,p}));m.textContent='Account created on this device ✓ Welcome '+u}"
+      +"else{const s=JSON.parse(saved);m.textContent=(s.u===u&&s.p===p)?'Welcome back '+u+' 🎉':'Wrong username or password'}};");
+  if(has("counter","count","tasbeeh","jaap"))
+    return bldPage(title,'<h1>🔢 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="n">0</div>'
+      +'<button id="plus" style="font-size:22px;padding:20px">+ Count</button><br><br><button id="reset">Reset</button></div>',
+      "let n=+localStorage.getItem('count')||0;const el=document.getElementById('n');el.textContent=n;"
+      +"document.getElementById('plus').onclick=()=>{n++;el.textContent=n;localStorage.setItem('count',n)};"
+      +"document.getElementById('reset').onclick=()=>{n=0;el.textContent=0;localStorage.setItem('count',0)};");
+  /* generic app from any prompt */
+  return bldPage(title,'<h1>✨ '+bldEsc(title)+'</h1><p class="sub">'+bldEsc(prompt)+'</p>'
+    +'<div class="card"><h2>Start here</h2><input id="inp" placeholder="Type something...">'
+    +'<button id="add">Add</button><ul id="list"></ul></div>'
+    +'<div class="card"><h2>Counter</h2><div class="big" id="n">0</div><button id="plus">+1</button></div>'
+    +'<p class="muted">This starter app was made from your prompt. Open the Code Editor to change anything, then download your APK.</p>',
+    "let n=0;document.getElementById('plus').onclick=()=>{n++;document.getElementById('n').textContent=n};"
+    +"document.getElementById('add').onclick=()=>{const v=document.getElementById('inp').value.trim();if(!v)return;"
+    +"const li=document.createElement('li');li.textContent=v;document.getElementById('list').appendChild(li);"
+    +"document.getElementById('inp').value=''};");
+}
+function bldSplitRawCode(raw){
+  let html=String(raw||""),css="",js="";
+  html=html.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi,(m,c)=>{css+=(css?"\n":"")+c.trim();return "<!-- style moved to style.css -->";});
+  html=html.replace(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi,(m,c)=>{if(c.trim())js+=(js?"\n":"")+c.trim();return "<!-- script moved to app.js -->";});
+  return {html,css,js};
+}
+function bldCombine(files){
+  let html=files["index.html"]||"";
+  const css=files["style.css"]||"",js=files["app.js"]||"";
+  if(!/<html[\s>]/i.test(html))
+    html='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'
+      +bldEsc(bldAppName||"My App")+'</title>\n</head>\n<body>\n'+html+'\n</body>\n</html>';
+  if(css.trim()){
+    const tag="<style>\n"+css+"\n</style>";
+    html=/<\/head>/i.test(html)?html.replace(/<\/head>/i,tag+"\n</head>"):tag+"\n"+html;
+  }
+  if(js.trim()){
+    const tag="<script>\n"+js.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
+    html=/<\/body>/i.test(html)?html.replace(/<\/body>/i,tag+"\n</body>"):html+"\n"+tag;
+  }
+  return html;
+}
+function bldAutoFix(files){
+  const fixes=[];
+  let html=files["index.html"]||"",css=files["style.css"]||"",js=files["app.js"]||"";
+  const smart=/[“”‘’]/g;
+  if(smart.test(html+js)){html=html.replace(smart,'"');js=js.replace(smart,'"');fixes.push("Fixed smart quotes that break code");}
+  const typos=[[/documnet/g,"document"],[/getElementbyId/g,"getElementById"],[/getElementsById/g,"getElementById"],
+    [/addEventListner/g,"addEventListener"],[/\.innerhtml/g,".innerHTML"],[/console\.Log/g,"console.log"],
+    [/localstorage/g,"localStorage"],[/querySelectorall/g,"querySelectorAll"]];
+  for(const [re,to] of typos){if(re.test(js)){js=js.replace(re,to);fixes.push("Fixed typo → "+to);}}
+  if(html.trim()&&!/<!doctype/i.test(html)){html="<!doctype html>\n"+html;fixes.push("Added <!doctype html>");}
+  if(/<head/i.test(html)&&!/name=["']viewport/i.test(html)){
+    html=html.replace(/<head([^>]*)>/i,'<head$1>\n<meta name="viewport" content="width=device-width,initial-scale=1">');
+    fixes.push("Added mobile viewport (app fits phone screen)");}
+  for(const tag of ["div","section","main","button","ul","form"]){
+    const open=(html.match(new RegExp("<"+tag+"(\\s|>)","gi"))||[]).length;
+    const close=(html.match(new RegExp("</"+tag+">","gi"))||[]).length;
+    if(open>close){const add="</"+tag+">".repeat(open-close);
+      html=/<\/body>/i.test(html)?html.replace(/<\/body>/i,add+"\n</body>"):html+add;
+      fixes.push("Closed "+(open-close)+" missing </"+tag+"> tag(s)");}
+  }
+  const openBraces=(css.match(/{/g)||[]).length,closeBraces=(css.match(/}/g)||[]).length;
+  if(openBraces>closeBraces){css+="\n"+"}".repeat(openBraces-closeBraces);fixes.push("Closed missing } in CSS");}
+  try{new Function(js);}catch(e){fixes.push("⚠️ JavaScript still has an error: "+e.message+" — check the app.js tab");}
+  files["index.html"]=html;files["style.css"]=css;files["app.js"]=js;
+  return fixes;
+}
+function bldPatchManifest(manifestBytes,appName,pkgSuffix){
+  const bytes=new Uint8Array(manifestBytes);
+  function patch(placeholder,replacement,padChar){
+    const rep=(replacement+padChar.repeat(placeholder.length)).slice(0,placeholder.length);
+    const ph=new Uint8Array(placeholder.length*2),rp=new Uint8Array(rep.length*2);
+    for(let i=0;i<placeholder.length;i++){ph[i*2]=placeholder.charCodeAt(i)&255;ph[i*2+1]=placeholder.charCodeAt(i)>>8;}
+    for(let i=0;i<rep.length;i++){rp[i*2]=rep.charCodeAt(i)&255;rp[i*2+1]=rep.charCodeAt(i)>>8;}
+    outer:for(let i=0;i+ph.length<=bytes.length;i++){
+      for(let j=0;j<ph.length;j++)if(bytes[i+j]!==ph[j])continue outer;
+      bytes.set(rp,i);return true;}
+    return false;
+  }
+  patch("MyApp_______________________",(appName||"My App").slice(0,28)," ");
+  patch("com.apktestlab.a00000000000000000000","com.apktestlab.a"+pkgSuffix,"0");
+  return bytes;
+}
+function bldPackageSuffix(appName){
+  let h=5381;const s=String(appName||"myapp").toLowerCase();
+  for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
+  const slug=s.replace(/[^a-z0-9]/g,"").slice(0,10)||"myapp";
+  return (slug+h.toString(36)+"00000000000000000000").slice(0,20);
+}
+
+/* ---------- builder UI wiring (browser only) ---------- */
+if(typeof document!=="undefined"&&document.getElementById("builder")){
+  const bLog=(msg,cls)=>{const el=$("builderLog");
+    if(el.querySelector(".dim"))el.innerHTML="";
+    const d=document.createElement("div");if(cls)d.className=cls;d.textContent=msg;
+    el.appendChild(d);el.scrollTop=el.scrollHeight;};
+  const bStatus=t=>{$("builderStatus").textContent=t;};
+  function syncEditor(){bldFiles[bldTab]=$("codeEditor").value;}
+  function showTab(tab,skipSync){if(!skipSync)syncEditor();bldTab=tab;$("codeEditor").value=bldFiles[tab]||"";
+    document.querySelectorAll("[data-btab]").forEach(b=>b.classList.toggle("active",b.dataset.btab===tab));
+    $("editorMeta").textContent=tab+" • "+(bldFiles[tab]||"").split("\n").length+" lines";}
+  function refreshFileList(found){
+    $("fileList").innerHTML=Object.keys(bldFiles).map(f=>
+      '<span class="pill info">📄 '+f+' ('+fmtBytes((bldFiles[f]||"").length)+')</span>').join(" ")
+      +(found&&found.length?'<div style="margin-top:8px;color:#93a5c0;font-size:13px">Source files found automatically: '
+        +found.map(bldEsc).join(", ")+"</div>":"");
+  }
+  function runPreview(reason){
+    syncEditor();
+    /* raw full code pasted in HTML tab: auto-split into files */
+    if(/<style[\s>]/i.test(bldFiles["index.html"])||/<script(?![^>]*\bsrc=)[\s>]/i.test(bldFiles["index.html"])){
+      const split=bldSplitRawCode(bldFiles["index.html"]);
+      if(split.css||split.js){
+        bldFiles["index.html"]=split.html;
+        if(split.css)bldFiles["style.css"]=(bldFiles["style.css"]?bldFiles["style.css"]+"\n":"")+split.css;
+        if(split.js)bldFiles["app.js"]=(bldFiles["app.js"]?bldFiles["app.js"]+"\n":"")+split.js;
+        bLog("📂 Raw code detected — source files auto-created: index.html, style.css, app.js","ok");
+        if(bldTab==="index.html")$("codeEditor").value=bldFiles["index.html"];
+      }
+    }
+    bldErrors=[];
+    try{new Function(bldFiles["app.js"]||"");}
+    catch(e){bldErrors.push(e.message);bLog("❌ JavaScript error: "+e.message+" — press Auto-fix errors","err");}
+    const combined=bldCombine(bldFiles);
+    $("builderScreen").srcdoc=SHIM+combined;
+    refreshFileList();
+    if(reason)bLog("▶ Preview running"+(bldAppName?" — "+bldAppName:""),"ok");
+    return combined;
+  }
+  window.addEventListener("message",e=>{
+    if(e.source!==$("builderScreen").contentWindow||!e.data||!e.data.lab)return;
+    if(e.data.type==="error"||e.data.type==="console-error"){
+      bldErrors.push(e.data.msg);bLog("❌ App error: "+e.data.msg,"err");}
+    else if(e.data.type==="tap")bLog("👆 "+e.data.msg,"tap");
+  });
+  document.querySelectorAll("[data-btab]").forEach(b=>b.onclick=()=>showTab(b.dataset.btab));
+  let debounce=null;
+  $("codeEditor").addEventListener("input",()=>{
+    bldFiles[bldTab]=$("codeEditor").value;
+    $("editorMeta").textContent=bldTab+" • "+$("codeEditor").value.split("\n").length+" lines";
+    clearTimeout(debounce);debounce=setTimeout(()=>runPreview(false),900);
+  });
+  $("btnRunPreview").onclick=()=>runPreview(true);
+  $("btnAutoFix").onclick=()=>{
+    syncEditor();
+    const fixes=bldAutoFix(bldFiles);
+    $("codeEditor").value=bldFiles[bldTab]||"";
+    if(fixes.length)fixes.forEach(f=>bLog("🛠️ "+f,f.startsWith("⚠️")?"err":"ok"));
+    else bLog("✅ No common mistakes found. Code looks clean.","ok");
+    runPreview(true);
+  };
+  $("btnCopyCode").onclick=async()=>{
+    syncEditor();
+    try{await navigator.clipboard.writeText(bldCombine(bldFiles));bLog("📋 Full app code copied.","ok");}
+    catch(e){bLog("Copy failed: "+e.message,"err");}
+  };
+  document.querySelectorAll("[data-prompt]").forEach(chip=>chip.onclick=()=>{
+    $("promptInput").value=chip.dataset.prompt;$("btnBuildPrompt").click();});
+  $("btnBuildPrompt").onclick=()=>{
+    const prompt=$("promptInput").value.trim();
+    if(!prompt){bStatus("✍️ First write what app you want. Example: calculator app banao");return;}
+    bStatus("🛠️ Building your app from the prompt…");
+    const gen=bldGenerateFromPrompt(prompt);
+    bldFiles["index.html"]=gen.html;bldFiles["style.css"]=gen.css;bldFiles["app.js"]=gen.js;
+    bldAppName=$("appNameInput").value.trim()||bldTitleFromPrompt(prompt);
+    $("appNameInput").value=bldAppName;
+    showTab("index.html",true);refreshFileList(["index.html","style.css","app.js"]);
+    bLog("✨ App ready: "+bldAppName+" — source files auto-created (index.html, style.css, app.js). Edit code below, preview is live.","ok");
+    runPreview(true);
+    bStatus("✅ "+bldAppName+" ready. Test it in the phone, fix anything in the editor, then download your APK.");
+    $("builderDownload").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  /* open raw source files / ZIP: entry file auto-found */
+  $("btnOpenSource").onclick=()=>$("sourceFiles").click();
+  $("sourceFiles").addEventListener("change",async()=>{
+    const files=[...$("sourceFiles").files];if(!files.length)return;
+    bStatus("📂 Reading your source files…");
+    const found=[];let html="",css="",js="";const images={};
+    async function take(name,text,blobUrl){
+      found.push(name);
+      const lower=name.toLowerCase();
+      if(/\.(png|jpg|jpeg|gif|webp|svg)$/.test(lower)){if(blobUrl)images[name.split("/").pop()]=blobUrl;return;}
+      if(lower.endsWith(".css"))css+=(css?"\n":"")+"/* "+name+" */\n"+text;
+      else if(lower.endsWith(".js")||lower.endsWith(".mjs"))js+=(js?"\n":"")+"// "+name+"\n"+text;
+      else if(lower.endsWith(".html")||lower.endsWith(".htm")){
+        const base=lower.split("/").pop();
+        if(!html||["index.html","main.html","app.html","home.html"].includes(base))html=text;
+      }else if(!html&&/^\s*</.test(text))html=text;
+      else if(!js&&/(function|const|let|var|=>)/.test(text))js=text;
+      else if(!css&&/{[^}]*}/.test(text))css=text;
+    }
+    for(const f of files){
+      try{
+        if(/\.zip$/i.test(f.name)){
+          const zip=parseZip(await f.arrayBuffer());
+          const entries=zip.entries.filter(e=>!e.name.endsWith("/"))
+            .filter(e=>!/(^|\/)(node_modules|\.git|__MACOSX)\//.test(e.name));
+          /* entry first so index.html wins */
+          entries.sort((a,b)=>{
+            const rank=n=>{const base=n.toLowerCase().split("/").pop();
+              return base==="index.html"?0:base==="main.html"?1:/\.html?$/.test(base)?2:3;};
+            return rank(a.name)-rank(b.name);});
+          for(const e of entries){
+            const buf=await zip.read(e);
+            if(/\.(png|jpg|jpeg|gif|webp|svg)$/i.test(e.name))
+              await take(e.name,"",URL.createObjectURL(new Blob([buf])));
+            else if(/\.(html?|css|js|mjs|json|txt)$/i.test(e.name))
+              await take(e.name,new TextDecoder().decode(buf));
+          }
+        }else if(/\.(png|jpg|jpeg|gif|webp|svg)$/i.test(f.name)){
+          await take(f.name,"",URL.createObjectURL(f));
+        }else{
+          await take(f.name,await f.text());
+        }
+      }catch(err){bLog("❌ Could not read "+f.name+": "+err.message,"err");}
+    }
+    if(!html&&!css&&!js){bStatus("❌ No HTML/CSS/JS source found in those files.");return;}
+    for(const base of Object.keys(images)){html=html.split(base).join(images[base]);css=css.split(base).join(images[base]);}
+    const split=bldSplitRawCode(html||"");
+    bldFiles["index.html"]=split.html||'<h1>'+bldEsc(bldAppName||"My App")+"</h1>";
+    bldFiles["style.css"]=[split.css,css].filter(Boolean).join("\n");
+    bldFiles["app.js"]=[split.js,js].filter(Boolean).join("\n");
+    if(!bldAppName){bldAppName=bldTitleFromPrompt(files[0].name.replace(/\.[^.]+$/,""));$("appNameInput").value=bldAppName;}
+    showTab("index.html",true);refreshFileList(found);
+    bLog("📂 Source loaded. Entry file auto-found and split into index.html / style.css / app.js. Preview is live — fix errors here, then download APK.","ok");
+    runPreview(true);
+    bStatus("✅ Source files loaded: "+found.length+" file(s). Edit live below, then download your APK.");
+  });
+  /* edit the APK that was just tested */
+  const editBtn=$("btnEditTested");
+  if(editBtn)editBtn.onclick=()=>{
+    if(typeof lastHtml==="undefined"||!lastHtml){bLog("Drop an APK above first — then its screen code can be edited here.","err");return;}
+    const split=bldSplitRawCode(lastHtml);
+    bldFiles["index.html"]=split.html;bldFiles["style.css"]=split.css;bldFiles["app.js"]=split.js;
+    bldAppName=$("appNameInput").value.trim()||"My Fixed App";$("appNameInput").value=bldAppName;
+    showTab("index.html",true);refreshFileList(["assets/index.html from your APK"]);
+    bLog("✏️ Your APK screen code is now in the editor. Fix it live, preview, then Download APK.","ok");
+    runPreview(true);
+    $("builder").scrollIntoView({behavior:"smooth"});
+  };
+  function downloadBlob(blob,name){
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  function appSlug(){return (bldAppName||"my-app").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my-app";}
+  $("btnDownloadHtml").onclick=()=>{
+    const combined=runPreview(false);
+    downloadBlob(new Blob([combined],{type:"text/html"}),appSlug()+".html");
+    bLog("⬇ Downloaded "+appSlug()+".html — opens in any browser.","ok");
+  };
+  $("btnDownloadSource").onclick=()=>{
+    syncEditor();runPreview(false);
+    const readme="APK Test Lab — source files for "+(bldAppName||"My App")+"\n"
+      +"index.html + style.css + app.js are your app source.\n"
+      +"Edit them free at https://desihasidaily.github.io/apk-test/#builder\n"
+      +"then download a fresh signed APK from the same page.\n";
+    const entries=[
+      {name:"index.html",data:textEnc.encode(bldCombine(bldFiles))},
+      {name:"style.css",data:textEnc.encode(bldFiles["style.css"]||"")},
+      {name:"app.js",data:textEnc.encode(bldFiles["app.js"]||"")},
+      {name:"README.txt",data:textEnc.encode(readme)}];
+    const zip=buildZipParts(entries);
+    downloadBlob(new Blob([concatBytes([zip.locals,zip.cd,zip.eocd(zip.cdOffset)])],{type:"application/zip"}),
+      appSlug()+"-source.zip");
+    bLog("⬇ Source ZIP downloaded (index.html, style.css, app.js, README).","ok");
+  };
+  $("btnDownloadApk").onclick=async()=>{
+    const combined=runPreview(false);
+    bldAppName=$("appNameInput").value.trim()||bldAppName||"My App";
+    $("appNameInput").value=bldAppName;
+    bStatus("📦 Building your signed APK in your browser… (first time makes your signing key, a few seconds)");
+    $("btnDownloadApk").disabled=true;
+    try{
+      let saved=null;
+      try{saved=JSON.parse(localStorage.getItem("apkTestLabSigningKey")||"null");}catch(e){}
+      const identity=await makeSigningIdentity(saved);
+      try{localStorage.setItem("apkTestLabSigningKey",JSON.stringify(identity.saved));}catch(e){}
+      const manifest=bldPatchManifest(b64ToBytes(BLD_TEMPLATE.manifest),bldAppName,bldPackageSuffix(bldAppName));
+      const entries=[
+        {name:"AndroidManifest.xml",data:manifest},
+        {name:"resources.arsc",data:b64ToBytes(BLD_TEMPLATE.arsc)},
+        {name:"classes.dex",data:b64ToBytes(BLD_TEMPLATE.dex)},
+        {name:"res/mipmap-xxxhdpi-v4/ic_launcher.png",data:b64ToBytes(BLD_TEMPLATE.icon)},
+        {name:"assets/index.html",data:textEnc.encode(combined)},
+        {name:"assets/source/style.css",data:textEnc.encode(bldFiles["style.css"]||"")},
+        {name:"assets/source/app.js",data:textEnc.encode(bldFiles["app.js"]||"")}];
+      const apk=await signApkV2(entries,identity);
+      downloadBlob(new Blob([apk],{type:"application/vnd.android.package-archive"}),appSlug()+".apk");
+      bLog("✅ APK ready: "+appSlug()+".apk ("+fmtBytes(apk.length)+", package com.apktestlab.a"
+        +bldPackageSuffix(bldAppName)+", signed with APK Signature Scheme v2).","ok");
+      bLog("📱 Install: open the APK on your Android phone and allow install from your browser/files app once.","tap");
+      bStatus("✅ Your APK downloaded: "+appSlug()+".apk ("+fmtBytes(apk.length)+"). Install it on your phone to test.");
+    }catch(err){
+      bLog("❌ APK build failed: "+err.message,"err");
+      bStatus("❌ APK build failed: "+err.message+" — your source ZIP and HTML downloads still work.");
+    }finally{$("btnDownloadApk").disabled=false;}
+  };
+  /* starter app so the phone is never empty */
+  const starter=bldGenerateFromPrompt("calculator app");
+  bldFiles["index.html"]=starter.html;bldFiles["style.css"]=starter.css;bldFiles["app.js"]=starter.js;
+  bldAppName="Calculator";$("appNameInput").value="Calculator";
+  showTab("index.html",true);refreshFileList();runPreview(false);
+  bLog("✨ Write a prompt above, paste raw code, or open source files — your app runs live in the phone. Then download the APK.","ok");
+}
+
 </script>
 </body>
 </html>
