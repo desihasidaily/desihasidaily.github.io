@@ -103,7 +103,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <body>
 <header><div class="nav">
 <a class="logo" href="./">APK <span>Test Lab</span></a>
-<a href="#builder">✨ Build App</a><a href="#tester">Test APK</a><a href="#vpn">🌍 Free VPN</a><a href="#how">How it works</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
+<a href="#builder">✨ Build App</a><a href="#tester">Test APK/XAPK</a><a href="#vpn">🌍 Free VPN</a><a href="#how">How it works</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
 <a href="https://desihasidaily.github.io/" style="margin-left:auto">GOD AI — free social media automation</a>
 </div></header>
 
@@ -124,7 +124,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="builder-grid">
 <div>
 <div class="card">
-<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v4 — BMI, music, water, password, dice, habit fixed</span></h2>
+<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v5 — XAPK/APKS split-bundle tester added</span></h2>
 <textarea id="promptInput" rows="3" placeholder="Example: calculator app banao / make a to-do list app / weather app / snake game"></textarea>
 <input id="appNameInput" placeholder="App name (auto-filled from your prompt)">
 <div class="chips">
@@ -202,12 +202,12 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 </section>
 <div class="adbox">Advertisement</div>
 <div id="tester">
-<div id="drop" role="button" tabindex="0" aria-label="Upload APK file to test">
+<div id="drop" role="button" tabindex="0" aria-label="Upload APK or XAPK file to test">
 <div class="big">📱</div>
-<h2>Drop your .apk file here</h2>
-<p>or click to choose a file &nbsp;•&nbsp; tested inside your browser, nothing is uploaded</p>
+<h2>Drop your .apk or .xapk file here</h2>
+<p>or click to choose a file &nbsp;•&nbsp; .apks / .apkm split bundles also work &nbsp;•&nbsp; tested inside your browser, nothing is uploaded</p>
 </div>
-<input type="file" id="file" accept=".apk,application/vnd.android.package-archive" class="hidden">
+<input type="file" id="file" accept=".apk,.xapk,.apks,.apkm,application/vnd.android.package-archive,application/zip" class="hidden">
 <div id="status"></div>
 </div>
 
@@ -229,7 +229,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 </div>
 <div class="card">
 <h2>🧾 Test Log</h2>
-<div id="log"><span class="dim">Waiting for an APK file…</span></div>
+<div id="log"><span class="dim">Waiting for an APK / XAPK file…</span></div>
 <div class="phonebar" style="justify-content:flex-start">
 <button class="btn ghost" id="btnCopy">Copy report</button>
 <button class="btn ghost" id="btnDownload">Download report</button>
@@ -240,7 +240,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div>
 <div class="card" id="reportCard">
 <h2>📋 Test Result</h2>
-<div id="verdict">Drop an APK above — your result will appear here.</div>
+<div id="verdict">Drop an APK or XAPK above — your result will appear here.</div>
 <ul class="check" id="checks"></ul>
 <h3>Package report</h3>
 <table id="report"><tr><td>File</td><td>—</td></tr></table>
@@ -307,8 +307,8 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <section id="how">
 <h2 style="text-align:center;font-size:28px">How it works</h2>
 <div class="cols">
-<div class="card"><h3>1. Drop your APK</h3><p>Drag your .apk file onto this page, or tap to choose it. There is no account, no login and no waiting queue.</p></div>
-<div class="card"><h3>2. Instant package check</h3><p>Your browser reads the real AndroidManifest inside the APK: package name, version, minimum and target Android version, permissions, signing and native libraries.</p></div>
+<div class="card"><h3>1. Drop your APK / XAPK</h3><p>Drag your .apk, .xapk, .apks or .apkm file onto this page, or tap to choose it. Split bundles are opened here and the base APK inside is tested. There is no account, no login and no waiting queue.</p></div>
+<div class="card"><h3>2. Instant package check</h3><p>Your browser reads the real AndroidManifest inside the APK (for XAPK/APKS bundles, inside the base APK): package name, version, minimum and target Android version, permissions, signing, native libraries and every split part.</p></div>
 <div class="card"><h3>3. Screen &amp; button test</h3><p>If your app has a WebView / HTML screen (Cordova, Capacitor, custom WebView), it runs in the test phone. Tap buttons yourself or press Auto-test — every JavaScript error is shown live in the log.</p></div>
 <div class="card"><h3>4. Fix, then publish</h3><p>Download the test report, fix any errors, test again, and only then upload to Play Store, Uptodown or your users. Test first, publish second.</p></div>
 </div>
@@ -322,6 +322,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <li><strong>WebView / HTML apps</strong> (assets/index.html inside the APK): full screen, button and error testing here.</li>
 <li><strong>Native apps</strong> (pure Java/Kotlin/Flutter UI): you get the complete package, permission, version and signing report here; the actual screen still needs a real phone or a paid cloud emulator.</li>
 <li>Camera, GPS, calls, in-app purchases and Google Play services cannot run in a browser.</li>
+<li><strong>XAPK / APKS / APKM bundles:</strong> the bundle is opened, every split part (architecture, language, screen density) is listed, and the base APK gets the full test above. Installing a bundle on a phone still needs an installer app that supports split APKs — a plain file manager usually cannot install it.</li>
 <li>Always do one final install test on a real Android phone before release.</li>
 <li><strong>Prompt-built APKs</strong> are WebView apps signed in your browser — perfect for testing and direct sharing. Native features like camera/GPS inside your built app depend on browser/WebView support, and Google Play release still needs your own Play signing and review.</li>
 </ul>
@@ -335,6 +336,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <details><summary>Why does my app screen not open?</summary><p>Your app is probably a native app without an HTML screen inside. The package report, permissions and version checks still work. For the screen, install it once on a real phone.</p></details>
 <details><summary>What errors can this catch?</summary><p>Broken or duplicated JavaScript, buttons that crash, missing signing, wrong version codes, too many permissions, old target Android versions, and screens that do not fit a phone — the common reasons an app looks “installed but broken” for users.</p></details>
 <details><summary>Which APK size is supported?</summary><p>Most APKs work. Very large files (above roughly 300 MB) depend on your device memory, because the file is opened in your browser.</p></details>
+<details><summary>Does it support XAPK, APKS and APKM files?</summary><p>Yes. Those are split-APK bundles (one base APK plus architecture, language and density parts, sometimes an OBB data file). Drop the bundle here: every part is listed with its size, and the base APK inside gets the full package, permission, signing and screen test. To install a bundle on a phone you still need a split-APK installer app.</p></details>
 <details><summary>Is the free VPN real? Can I choose any country?</summary><p>Yes, the servers are real: they come live from VPN Gate, a University of Tsukuba research project with volunteer servers worldwide. You download a real OpenVPN server file for the country you pick and connect in the free OpenVPN app. No website can turn on a VPN for your whole phone by itself, so beware of pages with a magic in-page “Connect” button. Available countries change during the day as volunteers come online and go offline.</p></details>
 <details><summary>Is the free VPN safe for banking and passwords?</summary><p>No. Volunteer server owners can see unencrypted traffic after their server, and many keep logs for about 2 weeks. Use these servers for browsing and testing only. For private everyday use, choose a trusted VPN provider's free plan instead.</p></details>
 <details><summary>What is the difference between the VPN and the web proxy?</summary><p>The VPN (server file + OpenVPN app) protects all apps on your device and lets you choose the country. The web proxy browser only fetches one web page through a proxy server, with no country choice. Never enter passwords into a proxied page.</p></details>
@@ -348,7 +350,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <section id="privacy">
 <div class="card">
 <h2>🔒 Privacy</h2>
-<p>Your APK file, prompt and code never leave your device. This page has no account system; the only thing stored is your APK signing key in this browser's localStorage, so your app updates keep the same signature. The Free VPN section loads the public server list from VPN Gate (or its public mirror), the IP checker asks ipapi.co / ipify what your public IP is, and the web proxy sends only the website address you type to a public proxy service (AllOrigins) so it can fetch that page — never type passwords there. Ads on this page are served by Google AdSense, which may use cookies as described in Google's advertising policies. You can block cookies in your browser settings and the tester will still work.</p>
+<p>Your APK/XAPK file, prompt and code never leave your device. This page has no account system; the only thing stored is your APK signing key in this browser's localStorage, so your app updates keep the same signature. The Free VPN section loads the public server list from VPN Gate (or its public mirror), the IP checker asks ipapi.co / ipify what your public IP is, and the web proxy sends only the website address you type to a public proxy service (AllOrigins) so it can fetch that page — never type passwords there. Ads on this page are served by Google AdSense, which may use cookies as described in Google's advertising policies. You can block cookies in your browser settings and the tester will still work.</p>
 </div>
 </section>
 </div>
@@ -374,7 +376,7 @@ function parseZip(buf){
  let eocd=-1;
  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65558);i--){
    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
- if(eocd<0)throw new Error("Not a valid APK/ZIP file (end record not found).");
+ if(eocd<0)throw new Error("Not a valid APK/XAPK/ZIP file (end record not found).");
  const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);
  const entries=[];const dec=new TextDecoder();
  for(let n=0;n<count;n++){
@@ -395,11 +397,32 @@ function parseZip(buf){
    if(e.method===0)return data;
    if(e.method===8){
      const ds=new DecompressionStream("deflate-raw");
-     return await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+     const body=new Response(data).body;
+     if(!body)throw new Error("This browser cannot unzip APK parts. Try Chrome/Edge.");
+     return await new Response(body.pipeThrough(ds)).arrayBuffer();
    }
    throw new Error("Unsupported compression in "+e.name);
  }
  return {entries,read};
+}
+
+function hasSigBlock(buf){
+ const u8=new Uint8Array(buf),magic=[65,80,75,32,83,105,103,32,66,108,111,99,107,32,52,50]; /* APK Sig Block 42 */
+ let i=u8.indexOf(magic[0]);
+ while(i>=0&&i+magic.length<=u8.length){
+   let ok=true;for(let k=1;k<magic.length;k++)if(u8[i+k]!==magic[k]){ok=false;break;}
+   if(ok)return true;
+   i=u8.indexOf(magic[0],i+1);
+ }
+ return false;
+}
+function splitKind(name){
+ const b=name.split("/").pop().toLowerCase();
+ if(/arm64|armeabi|x86/.test(b))return "architecture";
+ if(/(ldpi|mdpi|hdpi|xhdpi|xxhdpi|xxxhdpi|tvdpi)/.test(b))return "screen density";
+ if(/^config\.[a-z]{2,3}(_[a-z]{2})?\.apk$/.test(b)||/^split_config\.[a-z]{2,3}/.test(b))return "language";
+ if(/^split_/.test(b))return "feature split";
+ return "split";
 }
 
 /* ---------- binary AndroidManifest.xml parser ---------- */
@@ -509,11 +532,36 @@ async function testApk(file){
  $("log").innerHTML="";logLines=[];
  log("📦 "+file.name+" ("+fmtBytes(file.size)+") — testing inside your browser, nothing uploaded.");
  try{
-  const buf=await file.arrayBuffer();
-  const zip=parseZip(buf);
+  let buf=await file.arrayBuffer();
+  let zip=parseZip(buf);
+  let container=null;
+  const apkParts=zip.entries.filter(e=>/\.apk$/i.test(e.name));
+  const isBundleName=/\.(xapk|apks|apkm)$/i.test(file.name);
+  if(apkParts.length&&(!zip.entries.some(e=>e.name==="AndroidManifest.xml")||isBundleName)){
+    let meta=null;
+    const metaEntry=zip.entries.find(e=>/(^|\/)manifest\.json$/i.test(e.name));
+    if(metaEntry){try{meta=JSON.parse(new TextDecoder().decode(await zip.read(metaEntry)));}catch(e){}}
+    const baseCands=apkParts.filter(e=>!/^(config\.|split_)/i.test(e.name.split("/").pop()));
+    let base=(meta&&meta.package_name&&apkParts.find(e=>e.name.split("/").pop().toLowerCase()===String(meta.package_name).toLowerCase()+".apk"))
+      ||baseCands.slice().sort((a,b)=>b.uncomp-a.uncomp)[0]
+      ||apkParts.slice().sort((a,b)=>b.uncomp-a.uncomp)[0];
+    container={type:(file.name.match(/\.(xapk|apks|apkm)$/i)||[])[1]?file.name.match(/\.(xapk|apks|apkm)$/i)[1].toUpperCase():"Split bundle",
+      parts:apkParts.length,baseApk:base.name,baseBytes:base.uncomp,
+      splits:apkParts.filter(e=>e!==base).map(e=>({name:e.name.split("/").pop(),bytes:e.uncomp,kind:splitKind(e.name)})),
+      obb:zip.entries.filter(e=>/\.obb$/i.test(e.name)).map(e=>({name:e.name,bytes:e.uncomp})),
+      metaName:(meta&&(meta.name||meta.package_name))||null};
+    log("📦 "+container.type+" bundle opened: "+container.parts+" APK part(s). Base APK: "+container.baseApk.split("/").pop()
+      +" ("+fmtBytes(container.baseBytes)+"), "+container.splits.length+" split part(s)"
+      +(container.obb.length?", "+container.obb.length+" OBB data file(s)":"")+".","ok");
+    container.splits.forEach(sp=>log("• Split: "+sp.name+" — "+sp.kind+", "+fmtBytes(sp.bytes)));
+    buf=await zip.read(base);
+    zip=parseZip(buf);
+  }else if(isBundleName){
+    throw new Error("This bundle has no APK parts inside it, so there is nothing to test.");
+  }
   const names=zip.entries.map(e=>e.name);
-  const rep={file:file.name,bytes:file.size,entries:names.length,
-    signed:names.some(n=>n.startsWith("META-INF/")&&/\.(RSA|DSA|EC)$/.test(n))||new TextDecoder("latin1").decode(new Uint8Array(buf)).includes("APK Sig Block 42"),
+  const rep={file:file.name,bytes:file.size,entries:names.length,container:container,
+    signed:names.some(n=>n.startsWith("META-INF/")&&/\.(RSA|DSA|EC)$/.test(n))||hasSigBlock(buf),
     nativeLibs:names.filter(n=>n.startsWith("lib/")).slice(0,10),
     assets:names.filter(n=>n.startsWith("assets/")).length};
   const man=zip.entries.find(e=>e.name==="AndroidManifest.xml");
@@ -545,7 +593,7 @@ async function testApk(file){
  }catch(err){
   log("❌ "+err.message,"err");
   $("status").textContent="❌ Could not test this file: "+err.message;
-  $("verdict").innerHTML='<span class="pill fail">FAIL</span> This file could not be read as an APK.';
+  $("verdict").innerHTML='<span class="pill fail">FAIL</span> This file could not be read as an APK/XAPK.';
  }
 }
 function checkRow(ok,warnOnly,label){
@@ -556,13 +604,16 @@ function renderReport(r){
  const js=r.js||null;
  const jsOk=!js||js.syntaxErrors.length===0;
  const dupOk=!js||js.duplicateBlocks===0;
- const checks=[
+ const checks=[];
+ if(r.container)checks.push(checkRow(true,false,r.container.type+" bundle opened: <b>"+r.container.parts+" APK part(s)</b>, base <b>"
+   +r.container.baseApk.split("/").pop()+"</b>, "+r.container.splits.length+" split(s)"
+   +(r.container.obb.length?", "+r.container.obb.length+" OBB":"")+" — install needs a split-APK installer app"));
+ checks.push(
   checkRow(!!r.package,false,"Package name found: <b>"+(r.package||"missing")+"</b>"),
   checkRow(r.signed,false,r.signed?"App is signed (ready to install / publish)":"App is NOT signed — phones will refuse it"),
   checkRow(!!r.versionName,true,"Version: <b>"+(r.versionName||"?")+"</b> (code "+(r.versionCode??"?")+")"),
   checkRow(r.targetSdk>=33,true,"Target Android: <b>"+(r.targetSdk?(SDK[r.targetSdk]||("SDK "+r.targetSdk)):"not declared in manifest")+"</b>"+(r.targetSdk&&r.targetSdk<33?" — stores may ask for a newer target":"")),
-  checkRow(!!r.webScreen,true,r.webScreen?"WebView screen found — running in test phone":"Native app — package report only (see honest limits)"),
- ];
+  checkRow(!!r.webScreen,true,r.webScreen?"WebView screen found — running in test phone":"Native app — package report only (see honest limits)"));
  if(js){
   checks.push(checkRow(jsOk,false,jsOk?("JavaScript OK — "+js.scriptBlocks+" script blocks, no syntax errors")
     :("JavaScript errors: "+js.syntaxErrors.length+" broken script block(s) — buttons may not work")));
@@ -576,6 +627,7 @@ function renderReport(r){
    :'<span class="pill pass">PASS</span> Looks good. Do one real-phone install test, then publish.';
  const rows=[
   ["File",r.file+" ("+fmtBytes(r.bytes)+")"],
+  ["Format",r.container?(r.container.type+" split bundle — "+r.container.parts+" APK part(s)"):"Single APK"],
   ["Package",r.package||"—"],
   ["Version",(r.versionName||"?")+" (code "+(r.versionCode??"?")+")"],
   ["Works on",r.minSdk?((SDK[r.minSdk]||("SDK "+r.minSdk))+" and newer"):"Not declared in manifest"],
@@ -587,13 +639,18 @@ function renderReport(r){
   ["Activities (screens)",(r.activities||[]).length],
   ["WebView screen",r.webScreen||"None — native app"],
  ];
+ if(r.container){
+  rows.push(["Base APK",r.container.baseApk+" ("+fmtBytes(r.container.baseBytes)+")"]);
+  rows.push(["Split parts",r.container.splits.length?r.container.splits.map(sp=>sp.name+" ("+sp.kind+", "+fmtBytes(sp.bytes)+")").join(" ; "):"None"]);
+  if(r.container.obb.length)rows.push(["OBB data",r.container.obb.map(o=>o.name+" ("+fmtBytes(o.bytes)+")").join(" ; ")]);
+ }
  if(js)rows.push(["Script blocks",js.scriptBlocks],["Duplicate blocks",js.duplicateBlocks],
    ["JS syntax errors",js.syntaxErrors.length?js.syntaxErrors.map(e=>"Script "+e.script+": "+e.error).join(" | "):"None"]);
  $("report").innerHTML=rows.map(x=>"<tr><td>"+x[0]+"</td><td>"+String(x[1]).replace(/</g,"&lt;")+"</td></tr>").join("");
  $("perms").innerHTML=(r.permissions&&r.permissions.length)
    ?r.permissions.map(p=>p.replace("android.permission.","")).join("<br>")
    :"No permissions requested.";
- log("📋 Package: "+(r.package||"?")+" v"+(r.versionName||"?")+" • signed: "+(r.signed?"yes":"NO")
+ log("📋 "+(r.container?r.container.type+" • ":"")+"Package: "+(r.package||"?")+" v"+(r.versionName||"?")+" • signed: "+(r.signed?"yes":"NO")
      +" • permissions: "+((r.permissions||[]).length),r.signed?"ok":"err");
  if(js)log(jsOk?"✅ JavaScript: "+js.scriptBlocks+" blocks, 0 errors, "+js.duplicateBlocks+" duplicates"
               :"❌ JavaScript: "+js.syntaxErrors.length+" error(s) — first: "+js.syntaxErrors[0].error,jsOk?"ok":"err");
@@ -613,8 +670,8 @@ $("btnBack").onclick=()=>{try{$("screen").contentWindow.history.back();}catch(e)
 $("btnAuto").onclick=()=>{log("▶ Auto-test started…","tap");
   $("screen").contentWindow.postMessage({labCmd:"autotest"},"*");};
 function reportText(){
- return "APK Test Lab report — "+new Date().toLocaleString()+"\n"
-  +(lastReport?JSON.stringify(lastReport,null,2):"No APK tested yet.")
+ return "APK/XAPK Test Lab report — "+new Date().toLocaleString()+"\n"
+  +(lastReport?JSON.stringify(lastReport,null,2):"No APK/XAPK tested yet.")
   +"\n\nLog:\n"+logLines.join("\n");
 }
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(reportText());log("📋 Report copied.","ok");}catch(e){log("Copy failed: "+e.message,"err");}};
