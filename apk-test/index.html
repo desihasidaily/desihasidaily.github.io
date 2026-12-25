@@ -124,7 +124,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="builder-grid">
 <div>
 <div class="card">
-<h2>1️⃣ Describe your app (prompt)</h2>
+<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v3 — new prompt = new app, auto-builds as you type</span></h2>
 <textarea id="promptInput" rows="3" placeholder="Example: calculator app banao / make a to-do list app / weather app / snake game"></textarea>
 <input id="appNameInput" placeholder="App name (auto-filled from your prompt)">
 <div class="chips">
@@ -144,6 +144,10 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <button class="chip" data-prompt="fitness workout app">💪 Fitness</button>
 <button class="chip" data-prompt="chat app">💬 Chat</button>
 <button class="chip" data-prompt="converter app">🔄 Converter</button>
+<button class="chip" data-prompt="live streaming app">🔴 Live App</button>
+<button class="chip" data-prompt="social media app">📱 Social</button>
+<button class="chip" data-prompt="food delivery app">🛵 Delivery</button>
+<button class="chip" data-prompt="cricket score app">🏏 Cricket</button>
 </div>
 <div class="dlrow">
 <button class="btn green" id="btnBuildPrompt">🛠️ Build app from prompt</button>
@@ -916,7 +920,7 @@ const BLD_TEMPLATE={
  icon:"iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFB0lEQVR42u3dO44UWRBG4ayHhIvJFhAeVuFiMIIlYI8/DOyC4TGrYAOogcbA7bTwEFvAxB0jxRgjRqihKao6HzciviPhQBnUzT/uichXrda/n33pgKKsLQEqs+1WFgEMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAAwAMADAAwAAAA7TD8PfOUd/D5kFf5ruu1n/kfy2K0CuGiwvgQd4CGJ4L/miF8GfOQlgLPyqv57pbdV22P8I/YREky0o6AwzPhN/6HjIDPMwzAwxPf+3gXL12Q5Iv4POnD782EzzqFUCk8Av9+MWQoQhSzADCPw371m14ujMDLL7zPxH+RYvgSeyZIPWVYOEfbx1/2g4FzlBoAwx/7YS/gc3kZ8eBAez8NUwQNEfuBkVpwp4FGh674NVUO/p45yyQ9qf2LGAGQG0CZskMgNKUN8D1F+/Lh+Dj/ZtlDbAVfHxdi9EKIVQLFPU+DuFvb1NwFsjOb30YoFkDCP/E68QAAAM0aQC7/wzrxQBALFwJxni4EgwwABiAAQAGAAMwAMAAYAAGABgADMAAAAOAARgAYAAwAAMASxRAwWeCs3N2+8pyBvA8AFoI/2JFwAAMUNYEDIDWAn92+wobMIDdfpYiYAC03OowAQMolimLgAEQIdDmAgawm09hAwZApFbm1rt/yq+je4EwrgHCtUCw+zMAhJ8BUAA7PwOU3v3NAAyg9QEDCD8DMIC+nwEYQN/PAND6MACEnwEABoDdnwEg/AyAaCwafgbA0rs/Di0AT4Q1EdIUrY8nwmrs0GMXgb6fAZo3wPmQttSuNBN+BqjVm49RBPp+BmjaAFO+cS1d68MANc/KHPtuHn0/AzRrgEMDqpVhgHI7/5zGsPszwCwGmPpta6nDzwDxGSNcU7ZDdn4GmHwGmKoI0s8JDMAEFwVe398m7gbdE7hW3sAcIvzuBmUCfb8ZIN29QAJoBmCChYpA8TFAM88DzB3GcOFnACYAA6T/jbA5iiBkoTEAE7AMA5T5lcgpgho6/AzABGCAcr8TPFYRhC8mBmACJmGAsr8Uf2yI04SfAWAnZ4CyBjikCL5+JlXBBMzR1h4wbRGcvx3628CzxfJ4HkBLNK4BwrVAAAMADAAwAMAAAAMADAAwAMAAAAMADBCSj/dvCqj1YgAwQNkZgAWs0/cFUOx5AEUw4fp4IswOZ13MAKEO9vUX7wV/rOCvIhaAg2/rL4yzQBgPZ4EABgADMADAAGAABgAYAAzAAAADgAEYAGAAMAADAAxQkM+fPnz3d1ev3WCA2QsAiwf//L+FLwQGwKHhP/+5kEVgBsBlw3/s58EAacIf1gQMADAARmxlQlmAAQAGQFUYAGCAxXtuF5IWmmkYYD42L/sQ/8/LFmOUYo5yPMwA0P9nnwFau4p67C7e2u6f8ep03LdDr7puc9KnLYJI4d+c9GEzlPosUNQisPPP2LmtT86+RP8Sw71duEEyyvMA+8K/edUrAEVQ06DRw/9fAbzKUQBd13XD3V3IFiNiu7N53af4vqkK4JAiwPFkCX/XBT8L9MMzQ296CZ0y/G/6VHlZpz1IsK4VDfC/CU4VwajhP+1T5mSb/qB1XTf8Zi647BpmZbU+zTUE7x2S7yiGvaF/W8eeWwcXlXE3KErjiTAwAMAAAAMADAAwAMAAAAMADAAwAMAAAAMADAAwAMAAAAMADAAwAMAAQAD+BcW2kzaRCjaoAAAAAElFTkSuQmCC"
 };
 const bldFiles={"index.html":"","style.css":"","app.js":""};
-let bldTab="index.html",bldAppName="",bldErrors=[];
+let bldTab="index.html",bldAppName="",bldErrors=[],bldAutoName="Calculator";
 const BLD_BASE_CSS="*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#f8fafc;padding:20px}"
 +"h1{font-size:28px;margin:6px 0 4px}.sub{color:#94a3b8;margin:0 0 18px}"
 +".card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:14px}"
@@ -932,10 +936,16 @@ function bldTitleFromPrompt(p){
   return words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
 }
 function bldPage(title,body,js){
+  let h=0;const seed=String(title)+body.slice(0,80);
+  for(let i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  const hue=h%360,hue2=(hue+55)%360;
+  const theme="body{background:linear-gradient(160deg,hsl("+hue+",65%,12%),hsl("+hue2+",60%,7%));min-height:100vh}"
+    +".card{background:hsla("+hue+",45%,18%,.92);border-color:hsl("+hue+",55%,38%)}"
+    +"button{background:hsl("+hue+",80%,42%)}h1{color:hsl("+hue+",90%,82%)}.sub{color:hsl("+hue+",45%,78%)}";
   return {html:'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     +'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+bldEsc(title)+'</title>\n</head>\n<body>\n'
     +body+'\n</body>\n</html>\n',
-    css:BLD_BASE_CSS,js:js||""};
+    css:BLD_BASE_CSS+theme,js:js||""};
 }
 function bldGenerateFromPrompt(prompt){
   const p=String(prompt||"").toLowerCase();
@@ -1185,7 +1195,7 @@ function bldGenerateFromPrompt(prompt){
       +"function render(){document.getElementById('total').textContent='₹'+cart.reduce((a,b)=>a+b[1],0);"
       +"document.getElementById('cart').innerHTML=cart.map(i=>'<li>'+i[0]+' — ₹'+i[1]+'</li>').join('')}"
       +"document.getElementById('buy').onclick=()=>{document.getElementById('msg').textContent=cart.length?'Demo order placed ✓ '+cart.length+' item(s)':'Cart is empty'};");
-  if(has("recipe","cook","food","khana","restaurant","menu","chai","tea app"))
+  if(has("recipe","cook","food","khana","restaurant","menu","chai","tea app")&&!has("delivery","order food"))
     return bldPage(title,'<h1>🍳 '+bldEsc(title)+'</h1><p class="sub">Pick a dish, follow the steps.</p><div class="row"><button data-r="chai">☕ Masala Chai</button><button data-r="egg">🍳 Egg Fry</button><button data-r="rice">🍚 Fried Rice</button></div><div class="card"><h2 id="name"></h2><ol id="steps"></ol></div>',
       "const R={chai:['Masala Chai',['Boil 1 cup water with ginger and tea leaves.','Add 1 cup milk and sugar.','Boil 2 minutes.','Strain and serve hot.']],"
       +"egg:['Egg Fry',['Heat oil in a pan.','Add chopped onion and chilli.','Break 2 eggs, add salt.','Stir 2 minutes and serve.']],"
@@ -1371,6 +1381,84 @@ function bldGenerateFromPrompt(prompt){
       "document.getElementById('go').onclick=()=>{const d=new Date(document.getElementById('date').value);if(isNaN(d))return;"
       +"const days=Math.ceil((d-new Date())/86400000);"
       +"document.getElementById('out').textContent=days>0?days+' days left 🎉':days===0?'Today is the day 🎉':Math.abs(days)+' days ago'};");
+
+  if(has("live stream","live app","streaming","go live","broadcast"))
+    return bldPage(title,'<h1>🔴 '+bldEsc(title)+'</h1><p class="sub">Live rooms — tap Watch or Go Live</p>'
+      +'<div class="card" style="text-align:center;padding:34px 16px"><div style="font-size:64px">🎥</div><h2 id="room">No one is live yet</h2><p class="muted" id="viewers"></p><button id="live">🔴 Go Live</button></div>'
+      +'<div class="card"><h2>💬 Live chat</h2><div id="chat"></div><input id="msg" placeholder="Type a message..."><button id="send">Send</button></div>'
+      +'<div class="card"><h2>🎁 Gifts</h2><div class="row"><button data-g="🌹 Rose">🌹 Rose</button><button data-g="⭐ Star">⭐ Star</button><button data-g="👑 Crown">👑 Crown</button></div><p id="gift"></p></div>',
+      "let live=false;document.getElementById('live').onclick=e=>{live=!live;"
+      +"document.getElementById('room').textContent=live?'🔴 You are LIVE':'No one is live yet';"
+      +"document.getElementById('viewers').textContent=live?'👀 1 viewer (you)':'Be the first to go live';"
+      +"e.target.textContent=live?'⏹ End Live':'🔴 Go Live'};"
+      +"document.getElementById('send').onclick=()=>{const v=document.getElementById('msg').value.trim();if(!v)return;"
+      +"const d=document.createElement('p');d.textContent='You: '+v;document.getElementById('chat').appendChild(d);document.getElementById('msg').value=''};"
+      +"document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>document.getElementById('gift').textContent='Sent '+b.dataset.g+' 🎉');");
+  if(has("social","instagram","facebook","reels","shorts","youtube","video feed","photo sharing"))
+    return bldPage(title,'<h1>📱 '+bldEsc(title)+'</h1><p class="sub">Your feed</p><div id="feed"></div>'
+      +'<div class="card"><h2>➕ New post</h2><input id="cap" placeholder="Write a caption..."><button id="post">Post</button></div>',
+      "let posts=[{u:'@creator',t:'Welcome to your feed 🎉',l:12},{u:'@friend',t:'Beautiful day today ☀️',l:5}];"
+      +"function render(){const f=document.getElementById('feed');f.innerHTML='';posts.forEach((p,i)=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<b></b><p></p><button>❤️ <span></span></button>';d.querySelector('b').textContent=p.u;d.querySelector('p').textContent=p.t;"
+      +"d.querySelector('span').textContent=p.l;d.querySelector('button').onclick=()=>{p.l++;render()};f.appendChild(d)})}"
+      +"document.getElementById('post').onclick=()=>{const v=document.getElementById('cap').value.trim();if(!v)return;posts.unshift({u:'@you',t:v,l:0});document.getElementById('cap').value='';render()};render();");
+  if(has("food delivery","delivery app","order food","zomato","swiggy"))
+    return bldPage(title,'<h1>🛵 '+bldEsc(title)+'</h1><p class="sub">Order food near you</p><div id="menu"></div>'
+      +'<div class="card"><h2>🧺 Cart</h2><p id="cart">Cart is empty</p><button id="order">Place order</button><p id="msg"></p></div>',
+      "const items=[['🍔 Burger',149],['🍕 Pizza',299],['🍜 Noodles',179],['🥤 Cold Drink',60]];let cart=[];"
+      +"const m=document.getElementById('menu');items.forEach(it=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<h2>'+it[0]+'</h2><p>₹'+it[1]+'</p><button>Add +</button>';d.querySelector('button').onclick=()=>{cart.push(it);"
+      +"document.getElementById('cart').textContent=cart.map(c=>c[0]).join(', ')+' — Total ₹'+cart.reduce((a,c)=>a+c[1],0)};m.appendChild(d)});"
+      +"document.getElementById('order').onclick=()=>document.getElementById('msg').textContent=cart.length?'✅ Order placed! Arriving in 30 minutes 🛵':'Add something first';");
+  if(has("taxi","cab","ride","ola","uber","auto booking"))
+    return bldPage(title,'<h1>🚕 '+bldEsc(title)+'</h1><div class="card"><label>Pickup</label><input id="from" placeholder="Where are you?">'
+      +'<label>Drop</label><input id="to" placeholder="Where to go?"><button id="go">Book ride</button><div id="out" style="margin-top:12px"></div></div>',
+      "document.getElementById('go').onclick=()=>{const a=document.getElementById('from').value.trim(),b=document.getElementById('to').value.trim();"
+      +"if(!a||!b)return;const fare=60+Math.floor(Math.random()*180);"
+      +"document.getElementById('out').innerHTML='✅ Ride booked<br>📍 '+a+' → '+b+'<br>💰 Fare ₹'+fare+'<br>🚕 Driver arriving in 5 minutes'};");
+  if(has("bank","wallet","upi","payment app","send money"))
+    return bldPage(title,'<h1>🏦 '+bldEsc(title)+'</h1><div class="card"><p class="sub">Balance</p><div class="big" id="bal">₹5,000</div></div>'
+      +'<div class="card"><h2>Send money</h2><input id="to" placeholder="Name or UPI ID"><input id="amt" type="number" placeholder="Amount ₹"><button id="send">Send</button><p id="msg"></p><ul id="hist"></ul></div>'
+      +'<p class="muted">Demo only — no real money moves.</p>',
+      "let bal=5000;document.getElementById('send').onclick=()=>{const t=document.getElementById('to').value.trim(),a=+document.getElementById('amt').value;"
+      +"if(!t||!a)return;if(a>bal){document.getElementById('msg').textContent='Not enough balance';return}bal-=a;"
+      +"document.getElementById('bal').textContent='₹'+bal.toLocaleString('en-IN');"
+      +"const li=document.createElement('li');li.textContent='Sent ₹'+a+' to '+t;document.getElementById('hist').prepend(li);"
+      +"document.getElementById('msg').textContent='✅ Sent successfully'};");
+  if(has("travel","hotel","trip","tour","flight","holiday"))
+    return bldPage(title,'<h1>✈️ '+bldEsc(title)+'</h1><p class="sub">Plan your trip</p><div id="places"></div>',
+      "const places=[['🏖️ Goa','Beach holiday • from ₹4,999'],['🏔️ Manali','Mountains • from ₹3,499'],['🕌 Jaipur','Palaces • from ₹2,999'],['🌴 Kerala','Backwaters • from ₹5,499']];"
+      +"const box=document.getElementById('places');places.forEach(p=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<h2>'+p[0]+'</h2><p>'+p[1]+'</p><button>Book</button>';d.querySelector('button').onclick=e=>e.target.textContent='✅ Booked';box.appendChild(d)});");
+  if(has("movie","cinema","film"))
+    return bldPage(title,'<h1>🎬 '+bldEsc(title)+'</h1><p class="sub">Now showing</p><div id="movies"></div>',
+      "const ms=[['🎬 Adventure World','⭐ 8.5 • Action'],['💖 Love Story','⭐ 7.9 • Romance'],['😂 Comedy Night','⭐ 8.1 • Comedy']];"
+      +"const box=document.getElementById('movies');ms.forEach(m=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<h2>'+m[0]+'</h2><p>'+m[1]+'</p><button>🎟️ Book ticket ₹199</button>';d.querySelector('button').onclick=e=>e.target.textContent='✅ Ticket booked';box.appendChild(d)});");
+  if(has("cricket","football","sports","score"))
+    return bldPage(title,'<h1>🏏 '+bldEsc(title)+'</h1><div class="card" style="text-align:center"><h2>India vs Australia</h2><div class="big" id="score">186/4</div><p class="muted" id="over">Over 18.2 • Need 24 off 10 balls</p><button id="ball">▶ Next ball</button></div>',
+      "let runs=186,wk=4,balls=110;document.getElementById('ball').onclick=()=>{balls++;"
+      +"const r=[0,1,1,2,4,6,'W'][Math.floor(Math.random()*7)];if(r==='W')wk++;else runs+=r;"
+      +"document.getElementById('score').textContent=runs+'/'+wk;"
+      +"document.getElementById('over').textContent='Over '+Math.floor(balls/6)+'.'+(balls%6)+' • Last ball: '+r};");
+  if(has("doctor","hospital","clinic app","physio","medical"))
+    return bldPage(title,'<h1>🩺 '+bldEsc(title)+'</h1><p class="sub">Book a doctor visit</p><div id="docs"></div>'
+      +'<p class="muted">Emergency? Call 112. This demo is not medical advice.</p>',
+      "const docs=[['Dr. Sharma','Physiotherapy • Today 4 PM'],['Dr. Das','General Physician • Tomorrow 10 AM'],['Dr. Bora','Dentist • Tomorrow 12 PM']];"
+      +"const box=document.getElementById('docs');docs.forEach(d=>{const c=document.createElement('div');c.className='card';"
+      +"c.innerHTML='<h2>👨‍⚕️ '+d[0]+'</h2><p>'+d[1]+'</p><button>Book appointment</button>';"
+      +"c.querySelector('button').onclick=e=>e.target.textContent='✅ Appointment booked';box.appendChild(c)});");
+  if(has("school","college","student","class app"))
+    return bldPage(title,'<h1>🎓 '+bldEsc(title)+'</h1><div class="card"><h2>📚 Today classes</h2><ul><li>9:00 Maths</li><li>10:00 English</li><li>11:00 Science</li><li>12:00 Hindi</li></ul></div>'
+      +'<div class="card"><h2>📝 Homework</h2><input id="hw" placeholder="Add homework..."><button id="add">Add</button><ul id="list"></ul></div>',
+      "document.getElementById('add').onclick=()=>{const v=document.getElementById('hw').value.trim();if(!v)return;"
+      +"const li=document.createElement('li');li.textContent=v;li.onclick=()=>li.className='done';"
+      +"document.getElementById('list').appendChild(li);document.getElementById('hw').value=''};");
+  if(has("job","naukri","career","vacancy"))
+    return bldPage(title,'<h1>💼 '+bldEsc(title)+'</h1><p class="sub">Jobs near you</p><div id="jobs"></div>',
+      "const jobs=[['Delivery Partner','₹25,000/month • Guwahati'],['Shop Assistant','₹15,000/month • Dispur'],['Video Editor','₹30,000/month • Remote']];"
+      +"const box=document.getElementById('jobs');jobs.forEach(j=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<h2>'+j[0]+'</h2><p>'+j[1]+'</p><button>Apply</button>';d.querySelector('button').onclick=e=>e.target.textContent='✅ Applied';box.appendChild(d)});");
   /* custom app built from the words in the prompt — never a plain counter */
   const cleanWords=p.replace(/[^a-z ]/g," ").split(/\s+/).filter(w=>w.length>2&&!["make","build","create","banao","app","please","with","that","this","want","need"].includes(w));
   const topic=cleanWords.slice(0,3).join(" ")||"my app";
@@ -1539,14 +1627,25 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     bStatus("🛠️ Building your app from the prompt…");
     const gen=bldGenerateFromPrompt(prompt);
     bldFiles["index.html"]=gen.html;bldFiles["style.css"]=gen.css;bldFiles["app.js"]=gen.js;
-    bldAppName=$("appNameInput").value.trim()||bldTitleFromPrompt(prompt);
-    $("appNameInput").value=bldAppName;
+    const typedName=$("appNameInput").value.trim();
+    bldAppName=(!typedName||typedName===bldAutoName)?bldTitleFromPrompt(prompt):typedName;
+    bldAutoName=bldAppName;$("appNameInput").value=bldAppName;
     showTab("index.html",true);refreshFileList(["index.html","style.css","app.js"]);
     bLog("✨ App ready: "+bldAppName+" — source files auto-created (index.html, style.css, app.js). Edit code below, preview is live.","ok");
     runPreview(true);
     bStatus("✅ "+bldAppName+" ready. Test it in the phone, fix anything in the editor, then download your APK.");
-    $("builderDownload").scrollIntoView({behavior:"smooth",block:"center"});
+    $("builderScreen").scrollIntoView({behavior:"smooth",block:"center"});
   };
+  let promptDebounce=null;
+  $("promptInput").addEventListener("input",()=>{
+    clearTimeout(promptDebounce);
+    promptDebounce=setTimeout(()=>{
+      if($("promptInput").value.trim().length>=4)$("btnBuildPrompt").click();
+    },900);
+  });
+  $("promptInput").addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("btnBuildPrompt").click();}
+  });
   /* open raw source files / ZIP: entry file auto-found */
   $("btnOpenSource").onclick=()=>$("sourceFiles").click();
   $("sourceFiles").addEventListener("change",async()=>{
