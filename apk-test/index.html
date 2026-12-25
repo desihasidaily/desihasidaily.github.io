@@ -136,6 +136,14 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <button class="chip" data-prompt="expense tracker app">💰 Expense</button>
 <button class="chip" data-prompt="notes app">📝 Notes</button>
 <button class="chip" data-prompt="portfolio website app">🌐 Portfolio</button>
+<button class="chip" data-prompt="funny game">🎮 Funny Game</button>
+<button class="chip" data-prompt="memory match game">🧠 Memory Game</button>
+<button class="chip" data-prompt="shop app">🛍️ Shop</button>
+<button class="chip" data-prompt="music piano app">🎹 Piano</button>
+<button class="chip" data-prompt="recipe app">🍳 Recipe</button>
+<button class="chip" data-prompt="fitness workout app">💪 Fitness</button>
+<button class="chip" data-prompt="chat app">💬 Chat</button>
+<button class="chip" data-prompt="converter app">🔄 Converter</button>
 </div>
 <div class="dlrow">
 <button class="btn green" id="btnBuildPrompt">🛠️ Build app from prompt</button>
@@ -933,7 +941,7 @@ function bldGenerateFromPrompt(prompt){
   const p=String(prompt||"").toLowerCase();
   const title=bldTitleFromPrompt(prompt);
   const has=(...words)=>words.some(w=>p.includes(w));
-  if(has("calculat","hisaab","hisab"))
+  if(has("calculat","hisaab","hisab")&&!has("emi","age","loan","discount","percentage"))
     return bldPage(title,'<h1>🧮 '+bldEsc(title)+'</h1><p class="sub">Tap numbers, then =</p><div class="card"><div class="big" id="disp">0</div>'
       +'<div id="keys"></div></div>',
       "let expr='';const d=document.getElementById('disp');const keys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+','C'];"
@@ -941,7 +949,7 @@ function bldGenerateFromPrompt(prompt){
       +"keys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{"
       +"if(k==='C')expr='';else if(k==='='){try{expr=String(Function('return ('+expr+')')())}catch(e){expr='Error'}}else expr+=k;"
       +"d.textContent=expr||'0'};box.appendChild(b)});");
-  if(has("todo","to-do","task","shopping","list","habit","reminder","kaam"))
+  if(has("todo","to-do","task","shopping","list","habit","reminder","kaam")&&!has("water"))
     return bldPage(title,'<h1>✅ '+bldEsc(title)+'</h1><p class="sub">Add items. Tap an item to finish it. Saved on this device.</p>'
       +'<div class="card"><input id="inp" placeholder="Type here..."><button id="add">Add</button><ul id="list"></ul></div>',
       "let items=JSON.parse(localStorage.getItem('items')||'[]');const list=document.getElementById('list');"
@@ -978,7 +986,7 @@ function bldGenerateFromPrompt(prompt){
       +"document.getElementById('sc').textContent=score;x.fillStyle='#020617';x.fillRect(0,0,320,320);"
       +"x.fillStyle='#f87171';x.fillRect(food.x*20,food.y*20,18,18);x.fillStyle='#4ade80';"
       +"s.forEach(p=>x.fillRect(p.x*20,p.y*20,18,18))},180);");
-  if(has("tic","tac","xo game"))
+  if(/\btic\b|\btac\b|xo game/.test(p))
     return bldPage(title,'<h1>⭕ '+bldEsc(title)+'</h1><p class="sub" id="msg">Your turn (X)</p><div id="board"></div><br><button id="reset">Restart</button>',
       "let b=Array(9).fill(''),over=false;const board=document.getElementById('board');"
       +"board.style.display='grid';board.style.gridTemplateColumns='repeat(3,1fr)';board.style.gap='8px';"
@@ -991,7 +999,7 @@ function bldGenerateFromPrompt(prompt){
       +"if(win('O')){over=true;msg('Computer wins')}else msg('Your turn (X)')}render()}"
       +"function msg(t){document.getElementById('msg').textContent=t}"
       +"document.getElementById('reset').onclick=()=>{b=Array(9).fill('');over=false;msg('Your turn (X)');render()};render();");
-  if(has("stopwatch","timer","clock","ghadi"))
+  if(has("stopwatch","timer","clock","ghadi")&&!has("pomodoro","focus"))
     return bldPage(title,'<h1>⏱️ '+bldEsc(title)+'</h1><div class="card"><div class="big" id="t">00:00.0</div>'
       +'<div class="row"><button id="start">Start</button><button id="stop">Stop</button><button id="reset">Reset</button></div></div>',
       "let start=0,elapsed=0,timer=null;const t=document.getElementById('t');"
@@ -1060,24 +1068,333 @@ function bldGenerateFromPrompt(prompt){
       +"const saved=localStorage.getItem('demoUser');"
       +"if(!saved){localStorage.setItem('demoUser',JSON.stringify({u,p}));m.textContent='Account created on this device ✓ Welcome '+u}"
       +"else{const s=JSON.parse(saved);m.textContent=(s.u===u&&s.p===p)?'Welcome back '+u+' 🎉':'Wrong username or password'}};");
-  if(has("counter","count","tasbeeh","jaap"))
+  if(/\bcounter\b|\bcount\b|tasbeeh|jaap/.test(p))
     return bldPage(title,'<h1>🔢 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="n">0</div>'
       +'<button id="plus" style="font-size:22px;padding:20px">+ Count</button><br><br><button id="reset">Reset</button></div>',
       "let n=+localStorage.getItem('count')||0;const el=document.getElementById('n');el.textContent=n;"
       +"document.getElementById('plus').onclick=()=>{n++;el.textContent=n;localStorage.setItem('count',n)};"
       +"document.getElementById('reset').onclick=()=>{n=0;el.textContent=0;localStorage.setItem('count',0)};");
-  /* generic app from any prompt */
+
+  if(has("memory match","memory game","matching game"))
+    return bldPage(title,'<h1>🧠 '+bldEsc(title)+'</h1><p class="sub">Find all pairs. Moves: <b id="mv">0</b></p><div id="board"></div><br><button id="reset">Shuffle again</button>',
+      "const icons=['🍎','🚗','🐶','⚽','🎸','🌙','🍎','🚗','🐶','⚽','🎸','🌙'];let first=null,lock=false,moves=0,found=0;"
+      +"const board=document.getElementById('board');board.style.display='grid';board.style.gridTemplateColumns='repeat(3,1fr)';board.style.gap='8px';"
+      +"function start(){icons.sort(()=>Math.random()-.5);board.innerHTML='';moves=0;found=0;first=null;"
+      +"icons.forEach(icon=>{const b=document.createElement('button');b.textContent='?';b.style.fontSize='30px';b.style.padding='18px 0';"
+      +"b.onclick=()=>{if(lock||b.dataset.open)return;b.textContent=icon;b.dataset.open=1;"
+      +"if(!first){first={b,icon};return}moves++;document.getElementById('mv').textContent=moves;"
+      +"if(first.icon===icon){found++;first=null;if(found===6)setTimeout(()=>alert('You win in '+moves+' moves 🎉'),200)}"
+      +"else{lock=true;const a=first.b;first=null;setTimeout(()=>{a.textContent='?';b.textContent='?';delete a.dataset.open;delete b.dataset.open;lock=false},700)}};"
+      +"board.appendChild(b)})}document.getElementById('reset').onclick=start;start();");
+  if(has("guess number","guess the number","number guess"))
+    return bldPage(title,'<h1>🎯 '+bldEsc(title)+'</h1><p class="sub">I picked a number from 1 to 100.</p><div class="card"><input id="g" type="number" placeholder="Your guess"><button id="go">Guess</button><p id="msg"></p><button id="new">New game</button></div>',
+      "let secret=1+Math.floor(Math.random()*100),tries=0;const msg=document.getElementById('msg');"
+      +"document.getElementById('go').onclick=()=>{const v=+document.getElementById('g').value;if(!v)return;tries++;"
+      +"msg.textContent=v===secret?'Correct 🎉 Tries: '+tries:v<secret?'Too small ↑ Tries: '+tries:'Too big ↓ Tries: '+tries};"
+      +"document.getElementById('new').onclick=()=>{secret=1+Math.floor(Math.random()*100);tries=0;msg.textContent='New number picked!'};");
+  if(has("rock paper","stone paper"))
+    return bldPage(title,'<h1>✊ '+bldEsc(title)+'</h1><p class="sub" id="score">You 0 • Computer 0</p><div class="row"><button data-c="Rock">✊ Rock</button><button data-c="Paper">✋ Paper</button><button data-c="Scissors">✌️ Scissors</button></div><div class="card"><div class="big" id="out" style="font-size:24px">Choose one</div></div>',
+      "let you=0,comp=0;const beats={Rock:'Scissors',Paper:'Rock',Scissors:'Paper'};"
+      +"document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;"
+      +"const o=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)];let r='Draw';"
+      +"if(beats[c]===o){you++;r='You win 🎉'}else if(beats[o]===c){comp++;r='Computer wins'}"
+      +"document.getElementById('out').textContent='You: '+c+' vs '+o+' — '+r;"
+      +"document.getElementById('score').textContent='You '+you+' • Computer '+comp});");
+  if(has("dice","ludo"))
+    return bldPage(title,'<h1>🎲 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="dice" style="font-size:90px">⚀</div><button id="roll">Roll dice</button><p id="hist"></p></div>',
+      "const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let h=[];"
+      +"document.getElementById('roll').onclick=()=>{const n=Math.floor(Math.random()*6);"
+      +"document.getElementById('dice').textContent=faces[n];h.unshift(n+1);"
+      +"document.getElementById('hist').textContent='Last rolls: '+h.slice(0,10).join(', ')};");
+  if(has("flappy","jump game","jumping","racing","race game","car game","runner"))
+    return bldPage(title,'<h1>🏎️ '+bldEsc(title)+'</h1><p class="sub">Tap / click to jump over blocks. Score: <b id="sc">0</b></p><canvas id="cv" width="340" height="360" style="width:100%;background:linear-gradient(#38bdf8,#e0f2fe);border-radius:14px"></canvas><br><br><button id="jump">⬆ Jump</button>',
+      "const cv=document.getElementById('cv'),x=cv.getContext('2d');let y=280,vy=0,obs=340,score=0,over=false;"
+      +"function jump(){if(over){y=280;obs=340;score=0;over=false}else if(y>=280)vy=-13}"
+      +"document.getElementById('jump').onclick=jump;cv.onclick=jump;"
+      +"setInterval(()=>{vy+=0.7;y+=vy;if(y>280){y=280;vy=0}obs-=5;if(obs<-30){obs=340;score++}"
+      +"if(obs<75&&obs>25&&y>245)over=true;x.clearRect(0,0,340,360);"
+      +"x.fillStyle='#65a30d';x.fillRect(0,315,340,45);x.fillStyle='#dc2626';x.fillRect(obs,275,30,40);"
+      +"x.font='42px serif';x.fillText('🚗',35,y+35);document.getElementById('sc').textContent=score;"
+      +"if(over){x.fillStyle='#111827';x.font='bold 26px sans-serif';x.fillText('Game over — tap Jump',45,150)}},30);");
+  if(has("word game","spelling","vocabulary game"))
+    return bldPage(title,'<h1>🔤 '+bldEsc(title)+'</h1><p class="sub">Unscramble the word.</p><div class="card"><div class="big" id="word"></div><input id="ans" placeholder="Your answer"><button id="go">Check</button><p id="msg"></p><button id="next">Next word</button></div>',
+      "const words=['apple','school','banana','computer','elephant','rainbow','teacher','garden'];let cur='',score=0;"
+      +"function next(){cur=words[Math.floor(Math.random()*words.length)];"
+      +"document.getElementById('word').textContent=cur.split('').sort(()=>Math.random()-.5).join('').toUpperCase();"
+      +"document.getElementById('ans').value=''}"
+      +"document.getElementById('go').onclick=()=>{const ok=document.getElementById('ans').value.trim().toLowerCase()===cur;"
+      +"if(ok)score++;document.getElementById('msg').textContent=ok?'Correct 🎉 Score '+score:'Try again. Hint: starts with '+cur[0].toUpperCase()};"
+      +"document.getElementById('next').onclick=next;next();");
+  if(has("math game","maths game","addition game"))
+    return bldPage(title,'<h1>➕ '+bldEsc(title)+'</h1><p class="sub" id="score">Score 0</p><div class="card"><div class="big" id="q"></div><input id="ans" type="number" placeholder="Answer"><button id="go">Check</button><p id="msg"></p></div>',
+      "let a,b,score=0;function next(){a=2+Math.floor(Math.random()*48);b=2+Math.floor(Math.random()*48);"
+      +"document.getElementById('q').textContent=a+' + '+b+' = ?';document.getElementById('ans').value=''}"
+      +"document.getElementById('go').onclick=()=>{const ok=+document.getElementById('ans').value===a+b;"
+      +"if(ok){score++;document.getElementById('msg').textContent='Correct 🎉';next()}"
+      +"else document.getElementById('msg').textContent='Wrong, try again';"
+      +"document.getElementById('score').textContent='Score '+score};next();");
+  if(has("game","play","funny","khel")&&!has("video"))
+    return bldPage(title,'<h1>🎮 '+bldEsc(title)+'</h1><p class="sub">Tap the star as fast as you can! 30 seconds.</p><div class="card"><p>Score: <b id="sc">0</b> • Time: <b id="tm">30</b></p><div id="arena" style="position:relative;height:360px;background:#020617;border-radius:14px;overflow:hidden"><button id="star" style="position:absolute;width:64px;height:64px;border-radius:50%;font-size:30px">⭐</button></div><br><button id="start">Start game</button></div>',
+      "let score=0,time=30,timer=null;const star=document.getElementById('star'),arena=document.getElementById('arena');"
+      +"function move(){star.style.left=Math.random()*(arena.clientWidth-70)+'px';star.style.top=Math.random()*290+'px'}"
+      +"star.onclick=()=>{if(!timer)return;score++;document.getElementById('sc').textContent=score;move()};"
+      +"document.getElementById('start').onclick=()=>{score=0;time=30;document.getElementById('sc').textContent=0;move();"
+      +"clearInterval(timer);timer=setInterval(()=>{time--;document.getElementById('tm').textContent=time;"
+      +"if(time<=0){clearInterval(timer);timer=null;alert('Time up! Score '+score)}},1000)};move();");
+  if(has("joke","hasna","comedy"))
+    return bldPage(title,'<h1>😂 '+bldEsc(title)+'</h1><div class="card"><p id="joke" style="font-size:21px;line-height:1.5"></p><button id="next">Next joke</button></div>',
+      "const jokes=['Teacher: Homework kahan hai? Student: Sir, homework bhi holiday par hai!',"
+      +"'Doctor: Aaram karo. Patient: Bill dekh kar aaram gaya!',"
+      +"'Why did the phone go to school? To improve its contacts!',"
+      +"'Pappu: Mummy, aaj school me sab ne mujhe genius bola. Mummy: Kyun? Pappu: Maine bell bajne se pehle bag pack kar liya!',"
+      +"'What do you call a fish with no eyes? A fsh!'];let i=0;"
+      +"function show(){document.getElementById('joke').textContent=jokes[i%jokes.length];i++}"
+      +"document.getElementById('next').onclick=show;show();");
+  if(has("chat","messenger","message app","ai assistant","chatbot"))
+    return bldPage(title,'<h1>💬 '+bldEsc(title)+'</h1><div class="card"><div id="box" style="min-height:300px"></div><input id="inp" placeholder="Type a message..."><button id="send">Send</button></div>',
+      "const box=document.getElementById('box');function add(t,me){const d=document.createElement('div');"
+      +"d.textContent=t;d.style.cssText='margin:8px 0;padding:10px 12px;border-radius:14px;max-width:85%;'+(me?'margin-left:auto;background:#0284c7;color:#fff':'background:#1e293b');"
+      +"box.appendChild(d);box.scrollTop=box.scrollHeight}"
+      +"add('Hello 👋 Ask me about time, date, a joke, or type help.',false);"
+      +"document.getElementById('send').onclick=()=>{const v=document.getElementById('inp').value.trim();if(!v)return;"
+      +"add(v,true);document.getElementById('inp').value='';const p=v.toLowerCase();let r='Interesting! Tell me more.';"
+      +"if(p.includes('time'))r='Time is '+new Date().toLocaleTimeString();"
+      +"else if(p.includes('date'))r='Today is '+new Date().toDateString();"
+      +"else if(p.includes('joke'))r='Why did the phone go to school? To improve its contacts 😄';"
+      +"else if(p.includes('hello')||p.includes('hi'))r='Hello! How can I help you?';"
+      +"else if(p.includes('help'))r='Try: time, date, joke, hello.';"
+      +"setTimeout(()=>add(r,false),400)};");
+  if(has("piano","music","song","gana","instrument"))
+    return bldPage(title,'<h1>🎹 '+bldEsc(title)+'</h1><p class="sub">Tap keys to play real sound.</p><div id="keys"></div><div class="card"><button id="tune">▶ Play a tune</button></div>',
+      "const notes=[['C',261.6],['D',293.7],['E',329.6],['F',349.2],['G',392],['A',440],['B',493.9],['C2',523.3]];"
+      +"let ctx;function play(f){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();"
+      +"const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';"
+      +"g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);"
+      +"o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.7)}"
+      +"const box=document.getElementById('keys');box.style.display='grid';box.style.gridTemplateColumns='repeat(4,1fr)';box.style.gap='8px';"
+      +"notes.forEach(n=>{const b=document.createElement('button');b.textContent='🎵 '+n[0];b.style.padding='26px 0';"
+      +"b.onclick=()=>play(n[1]);box.appendChild(b)});"
+      +"document.getElementById('tune').onclick=()=>[0,2,4,4,5,4,2,0].forEach((n,i)=>setTimeout(()=>play(notes[n][1]),i*350));");
+  if(has("shop","store","ecommerce","e-commerce","sell","dukan")&&!p.includes("shopping list"))
+    return bldPage(title,'<h1>🛍️ '+bldEsc(title)+'</h1><p class="sub">Demo shop — no real payment is taken.</p><div id="items"></div><div class="card"><h2>Cart total: <span id="total">₹0</span></h2><ul id="cart"></ul><button id="buy">Place demo order</button><p id="msg"></p></div>',
+      "const products=[['👕 T-Shirt',499],['👟 Shoes',1299],['🎧 Headphones',999],['⌚ Watch',1499],['🎒 Bag',799]];"
+      +"let cart=[];const box=document.getElementById('items');"
+      +"products.forEach(pr=>{const d=document.createElement('div');d.className='card';"
+      +"d.innerHTML='<h2>'+pr[0]+'</h2><p>₹'+pr[1]+'</p>';const b=document.createElement('button');b.textContent='Add to cart';"
+      +"b.onclick=()=>{cart.push(pr);render()};d.appendChild(b);box.appendChild(d)});"
+      +"function render(){document.getElementById('total').textContent='₹'+cart.reduce((a,b)=>a+b[1],0);"
+      +"document.getElementById('cart').innerHTML=cart.map(i=>'<li>'+i[0]+' — ₹'+i[1]+'</li>').join('')}"
+      +"document.getElementById('buy').onclick=()=>{document.getElementById('msg').textContent=cart.length?'Demo order placed ✓ '+cart.length+' item(s)':'Cart is empty'};");
+  if(has("recipe","cook","food","khana","restaurant","menu","chai","tea app"))
+    return bldPage(title,'<h1>🍳 '+bldEsc(title)+'</h1><p class="sub">Pick a dish, follow the steps.</p><div class="row"><button data-r="chai">☕ Masala Chai</button><button data-r="egg">🍳 Egg Fry</button><button data-r="rice">🍚 Fried Rice</button></div><div class="card"><h2 id="name"></h2><ol id="steps"></ol></div>',
+      "const R={chai:['Masala Chai',['Boil 1 cup water with ginger and tea leaves.','Add 1 cup milk and sugar.','Boil 2 minutes.','Strain and serve hot.']],"
+      +"egg:['Egg Fry',['Heat oil in a pan.','Add chopped onion and chilli.','Break 2 eggs, add salt.','Stir 2 minutes and serve.']],"
+      +"rice:['Fried Rice',['Heat oil, fry vegetables.','Add cooked rice and salt.','Add soy sauce if you like.','Mix well and serve hot.']]};"
+      +"function show(k){document.getElementById('name').textContent=R[k][0];"
+      +"document.getElementById('steps').innerHTML=R[k][1].map(s=>'<li>'+s+'</li>').join('')}"
+      +"document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(b.dataset.r));show('chai');");
+  if(has("fitness","workout","exercise","gym","yoga"))
+    return bldPage(title,'<h1>💪 '+bldEsc(title)+'</h1><p class="sub">Simple daily plan. Stop if you feel pain.</p><div class="card"><h2 id="ex"></h2><div class="big" id="tm">30</div><div class="row"><button id="start">Start</button><button id="next">Next exercise</button></div><p id="done"></p></div>',
+      "const plan=['Jumping jacks — 30 sec','Squats — 12 reps','Push-ups — 8 reps','Plank — 30 sec','Stretching — 1 minute'];"
+      +"let i=0,t=30,timer=null;function show(){document.getElementById('ex').textContent=plan[i];t=30;document.getElementById('tm').textContent=t}"
+      +"document.getElementById('next').onclick=()=>{i=(i+1)%plan.length;show()};"
+      +"document.getElementById('start').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{t--;"
+      +"document.getElementById('tm').textContent=t;if(t<=0){clearInterval(timer);"
+      +"document.getElementById('done').textContent='Done ✓ Next exercise ready.'}},1000)};show();");
+  if(has("meditation","breathing","relax","dhyaan"))
+    return bldPage(title,'<h1>🧘 '+bldEsc(title)+'</h1><div class="card" style="text-align:center"><div id="circle" style="width:150px;height:150px;margin:24px auto;border-radius:50%;background:#38bdf8;transition:transform 4s"></div><h2 id="msg">Tap start</h2><button id="start">Start breathing</button></div>',
+      "let on=false;document.getElementById('start').onclick=function(){on=!on;this.textContent=on?'Stop':'Start breathing';"
+      +"const c=document.getElementById('circle'),m=document.getElementById('msg');"
+      +"(function cycle(){if(!on){c.style.transform='scale(1)';m.textContent='Stopped';return}"
+      +"m.textContent='Breathe in…';c.style.transform='scale(1.45)';"
+      +"setTimeout(()=>{if(!on)return;m.textContent='Breathe out…';c.style.transform='scale(1)';setTimeout(cycle,4000)},4000)})()};");
+  if(has("dictionary","translator","translate","language","english seekh"))
+    return bldPage(title,'<h1>📖 '+bldEsc(title)+'</h1><div class="card"><input id="word" placeholder="English word, e.g. apple"><button id="go">Meaning</button><p id="out" style="font-size:19px"></p><button id="speak">🔊 Speak word</button></div>',
+      "const D={apple:'Seb 🍎',water:'Paani 💧',book:'Kitaab 📚',friend:'Dost',school:'Vidyalaya',house:'Ghar 🏠',love:'Pyaar ❤️',food:'Khana',cat:'Billi 🐱',dog:'Kutta 🐶',sun:'Suraj ☀️',moon:'Chaand 🌙'};"
+      +"document.getElementById('go').onclick=()=>{const w=document.getElementById('word').value.trim().toLowerCase();"
+      +"document.getElementById('out').textContent=D[w]?w+' = '+D[w]:'Not in this small dictionary. Try: '+Object.keys(D).join(', ')};"
+      +"document.getElementById('speak').onclick=()=>{const w=document.getElementById('word').value.trim();"
+      +"if(w&&window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(w))};");
+  if(has("converter","convert","currency","unit"))
+    return bldPage(title,'<h1>🔄 '+bldEsc(title)+'</h1><div class="card"><input id="v" type="number" placeholder="Value"><select id="type" style="width:100%;padding:12px;margin-bottom:10px;border-radius:10px"><option value="km">Kilometre → Mile</option><option value="kg">Kilogram → Pound</option><option value="c">Celsius → Fahrenheit</option><option value="usd">USD → INR (approx)</option></select><button id="go">Convert</button><div class="big" id="out"></div></div>',
+      "document.getElementById('go').onclick=()=>{const v=+document.getElementById('v').value,t=document.getElementById('type').value;"
+      +"let r='';if(t==='km')r=(v*0.621371).toFixed(2)+' miles';else if(t==='kg')r=(v*2.20462).toFixed(2)+' pounds';"
+      +"else if(t==='c')r=(v*9/5+32).toFixed(1)+' °F';else r='₹'+(v*83).toLocaleString()+' (approx rate)';"
+      +"document.getElementById('out').textContent=r};");
+  if(/\bemi\b|loan|interest/.test(p))
+    return bldPage(title,'<h1>🏦 '+bldEsc(title)+'</h1><div class="card"><label>Loan amount ₹</label><input id="amt" type="number" placeholder="100000"><label>Yearly interest %</label><input id="rate" type="number" placeholder="10"><label>Months</label><input id="mon" type="number" placeholder="24"><button id="go">Calculate EMI</button><div class="big" id="out"></div></div>',
+      "document.getElementById('go').onclick=()=>{const P=+document.getElementById('amt').value,"
+      +"r=+document.getElementById('rate').value/1200,n=+document.getElementById('mon').value;if(!P||!n)return;"
+      +"const emi=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;"
+      +"document.getElementById('out').textContent='₹'+Math.round(emi).toLocaleString()+' / month'};");
+  if(has("age calculat","umar"))
+    return bldPage(title,'<h1>🎂 '+bldEsc(title)+'</h1><div class="card"><label>Your birth date</label><input id="dob" type="date"><button id="go">Calculate age</button><div class="big" id="out" style="font-size:26px"></div></div>',
+      "document.getElementById('go').onclick=()=>{const d=new Date(document.getElementById('dob').value);if(isNaN(d))return;"
+      +"const now=new Date();let y=now.getFullYear()-d.getFullYear();"
+      +"if(now<new Date(now.getFullYear(),d.getMonth(),d.getDate()))y--;"
+      +"document.getElementById('out').textContent='Age: '+y+' years'};");
+  if(has("discount","percentage","percent"))
+    return bldPage(title,'<h1>🏷️ '+bldEsc(title)+'</h1><div class="card"><label>Price ₹</label><input id="price" type="number"><label>Discount %</label><input id="off" type="number"><button id="go">Calculate</button><div class="big" id="out" style="font-size:26px"></div></div>',
+      "document.getElementById('go').onclick=()=>{const p=+document.getElementById('price').value,o=+document.getElementById('off').value;"
+      +"document.getElementById('out').textContent='Pay ₹'+(p-p*o/100).toFixed(0)+' (save ₹'+(p*o/100).toFixed(0)+')'};");
+  if(has("qr code","qrcode"))
+    return bldPage(title,'<h1>▦ '+bldEsc(title)+'</h1><p class="sub">Internet needed to create the QR image.</p><div class="card"><input id="txt" placeholder="Text or link"><button id="go">Make QR code</button><div style="text-align:center;margin-top:14px"><img id="img" style="max-width:260px;width:100%;border-radius:12px"></div></div>',
+      "document.getElementById('go').onclick=()=>{const t=document.getElementById('txt').value.trim();if(!t)return;"
+      +"document.getElementById('img').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(t)};");
+  if(has("flashlight","torch"))
+    return bldPage(title,'<h1>🔦 '+bldEsc(title)+'</h1><div class="card" style="text-align:center"><div id="lamp" style="font-size:90px">🔦</div><button id="go">Turn screen light ON</button><p class="muted">This makes the screen bright white. Camera torch needs phone permission support.</p></div>',
+      "let on=false;document.getElementById('go').onclick=function(){on=!on;"
+      +"document.body.style.background=on?'#ffffff':'#0f172a';"
+      +"document.getElementById('lamp').textContent=on?'💡':'🔦';"
+      +"this.textContent=on?'Turn light OFF':'Turn screen light ON'};");
+  if(has("compass","direction"))
+    return bldPage(title,'<h1>🧭 '+bldEsc(title)+'</h1><div class="card" style="text-align:center"><div id="needle" style="font-size:90px;transition:transform .2s">⬆️</div><h2 id="deg">Tap start, then turn your phone</h2><button id="go">Start compass</button></div>',
+      "document.getElementById('go').onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)"
+      +"await DeviceOrientationEvent.requestPermission()}catch(e){}"
+      +"addEventListener('deviceorientation',e=>{const a=e.webkitCompassHeading||(360-(e.alpha||0));"
+      +"document.getElementById('needle').style.transform='rotate('+(-a)+'deg)';"
+      +"document.getElementById('deg').textContent=Math.round(a)+'° from North'})};");
+  if(has("gallery","photo editor","photo app","camera"))
+    return bldPage(title,'<h1>🖼️ '+bldEsc(title)+'</h1><div class="card"><input type="file" accept="image/*" id="file"><img id="img" style="width:100%;border-radius:14px;margin-top:12px"><div class="row" style="margin-top:10px"><button data-f="none">Normal</button><button data-f="grayscale(1)">B/W</button><button data-f="sepia(1)">Sepia</button><button data-f="saturate(2)">Colour+</button></div></div>',
+      "document.getElementById('file').onchange=e=>{const f=e.target.files[0];"
+      +"if(f)document.getElementById('img').src=URL.createObjectURL(f)};"
+      +"document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>document.getElementById('img').style.filter=b.dataset.f);");
+  if(has("video player","video app"))
+    return bldPage(title,'<h1>▶️ '+bldEsc(title)+'</h1><div class="card"><input type="file" accept="video/*" id="file"><video id="vid" controls style="width:100%;border-radius:14px;margin-top:12px"></video></div>',
+      "document.getElementById('file').onchange=e=>{const f=e.target.files[0];"
+      +"if(f)document.getElementById('vid').src=URL.createObjectURL(f)};");
+  if(has("booking","appointment","salon","clinic","reserve"))
+    return bldPage(title,'<h1>📅 '+bldEsc(title)+'</h1><p class="sub">Demo booking saved on this device only.</p><div class="card"><input id="name" placeholder="Your name"><input id="service" placeholder="Service, e.g. Haircut"><input id="date" type="date"><input id="time" type="time"><button id="go">Book now</button><p id="msg"></p><ul id="list"></ul></div>',
+      "let items=JSON.parse(localStorage.getItem('bookings')||'[]');"
+      +"function render(){document.getElementById('list').innerHTML=items.map(i=>'<li>'+i+'</li>').join('')}"
+      +"document.getElementById('go').onclick=()=>{const n=document.getElementById('name').value.trim(),"
+      +"s=document.getElementById('service').value.trim(),d=document.getElementById('date').value,t=document.getElementById('time').value;"
+      +"if(!n||!d){document.getElementById('msg').textContent='Name and date needed';return}"
+      +"items.push(n+' — '+(s||'Service')+' — '+d+' '+t);localStorage.setItem('bookings',JSON.stringify(items));"
+      +"document.getElementById('msg').textContent='Booked ✓ (demo, saved on device)';render()};render();");
+  if(has("water reminder","drink water","paani"))
+    return bldPage(title,'<h1>💧 '+bldEsc(title)+'</h1><div class="card" style="text-align:center"><div class="big" id="count">0 / 8 glasses</div><div id="glasses" style="font-size:34px"></div><br><button id="add">I drank a glass 💧</button><br><br><button id="reset">Reset day</button></div>',
+      "let n=+localStorage.getItem('water')||0;function render(){document.getElementById('count').textContent=n+' / 8 glasses';"
+      +"document.getElementById('glasses').textContent='💧'.repeat(Math.min(n,8))+'⚪'.repeat(Math.max(0,8-n))}"
+      +"document.getElementById('add').onclick=()=>{n++;localStorage.setItem('water',n);render()};"
+      +"document.getElementById('reset').onclick=()=>{n=0;localStorage.setItem('water',0);render()};render();");
+  if(has("pomodoro","focus timer","study timer"))
+    return bldPage(title,'<h1>🍅 '+bldEsc(title)+'</h1><div class="card"><div class="big" id="tm">25:00</div><div class="row"><button id="start">Start focus</button><button id="reset">Reset</button></div><p id="msg">25 minutes focus, then 5 minutes rest.</p></div>',
+      "let left=1500,timer=null;function show(){document.getElementById('tm').textContent="
+      +"String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}"
+      +"document.getElementById('start').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{left--;show();"
+      +"if(left<=0){clearInterval(timer);document.getElementById('msg').textContent='Focus done 🎉 Take 5 minutes rest.'}},1000)};"
+      +"document.getElementById('reset').onclick=()=>{clearInterval(timer);left=1500;show()};show();");
+  if(has("flashcard","learn","study","padhai","education"))
+    return bldPage(title,'<h1>🎓 '+bldEsc(title)+'</h1><p class="sub">Tap the card to flip it.</p><div class="card" id="card" style="min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer"><h2 id="text"></h2></div><button id="next">Next card</button>',
+      "const cards=[['Capital of India?','New Delhi'],['Water formula?','H2O'],['15% of 2000?','300'],['Largest planet?','Jupiter'],['Hindi for Book?','Kitaab']];"
+      +"let i=0,back=false;function show(){document.getElementById('text').textContent=cards[i][back?1:0]}"
+      +"document.getElementById('card').onclick=()=>{back=!back;show()};"
+      +"document.getElementById('next').onclick=()=>{i=(i+1)%cards.length;back=false;show()};show();");
+  if(has("invoice","bill maker","billing"))
+    return bldPage(title,'<h1>🧾 '+bldEsc(title)+'</h1><div class="card"><input id="cust" placeholder="Customer name"><input id="item" placeholder="Item name"><input id="price" type="number" placeholder="Price ₹"><button id="add">Add item</button><ul id="list"></ul><h2>Total: <span id="total">₹0</span></h2><button onclick="window.print()">Print / Save PDF</button></div>',
+      "let items=[];function render(){document.getElementById('list').innerHTML=items.map(i=>'<li>'+i[0]+' — ₹'+i[1]+'</li>').join('');"
+      +"document.getElementById('total').textContent='₹'+items.reduce((a,b)=>a+b[1],0)}"
+      +"document.getElementById('add').onclick=()=>{const n=document.getElementById('item').value.trim(),p=+document.getElementById('price').value;"
+      +"if(!n||!p)return;items.push([n,p]);render()};");
+  if(has("attendance","present absent"))
+    return bldPage(title,'<h1>✅ '+bldEsc(title)+'</h1><div class="card"><input id="name" placeholder="Student / worker name"><button id="add">Add name</button><ul id="list"></ul><p id="summary"></p></div>',
+      "let people=JSON.parse(localStorage.getItem('att')||'[]');"
+      +"function render(){const list=document.getElementById('list');list.innerHTML='';let present=0;"
+      +"people.forEach((person,i)=>{if(person.p)present++;const li=document.createElement('li');"
+      +"li.textContent=person.name+' — '+(person.p?'Present ✓':'Absent');li.onclick=()=>{people[i].p=!people[i].p;save()};list.appendChild(li)});"
+      +"document.getElementById('summary').textContent='Present '+present+' / '+people.length+' (tap a name to change)'}"
+      +"function save(){localStorage.setItem('att',JSON.stringify(people));render()}"
+      +"document.getElementById('add').onclick=()=>{const n=document.getElementById('name').value.trim();if(!n)return;"
+      +"people.push({name:n,p:true});document.getElementById('name').value='';save()};render();");
+  if(has("inventory","stock","godown"))
+    return bldPage(title,'<h1>📦 '+bldEsc(title)+'</h1><div class="card"><input id="name" placeholder="Product name"><input id="qty" type="number" placeholder="Quantity"><button id="add">Add / update stock</button><ul id="list"></ul></div>',
+      "let items=JSON.parse(localStorage.getItem('stock')||'[]');"
+      +"function render(){document.getElementById('list').innerHTML=items.map(i=>'<li>'+i.name+' — '+i.qty+(i.qty<5?' ⚠️ low':'')+'</li>').join('');"
+      +"localStorage.setItem('stock',JSON.stringify(items))}"
+      +"document.getElementById('add').onclick=()=>{const n=document.getElementById('name').value.trim(),q=+document.getElementById('qty').value;"
+      +"if(!n)return;const old=items.find(i=>i.name.toLowerCase()===n.toLowerCase());"
+      +"if(old)old.qty=q;else items.push({name:n,qty:q});render()};render();");
+  if(has("calendar","event planner"))
+    return bldPage(title,'<h1>🗓️ '+bldEsc(title)+'</h1><div class="card"><h2 id="month"></h2><div id="days"></div></div><div class="card"><input id="event" placeholder="Event name"><input id="date" type="date"><button id="add">Add event</button><ul id="list"></ul></div>',
+      "const now=new Date();document.getElementById('month').textContent=now.toLocaleString('en',{month:'long',year:'numeric'});"
+      +"const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();const box=document.getElementById('days');"
+      +"box.style.display='grid';box.style.gridTemplateColumns='repeat(7,1fr)';box.style.gap='6px';"
+      +"for(let d=1;d<=days;d++){const b=document.createElement('button');b.textContent=d;"
+      +"if(d===now.getDate())b.style.background='#16a34a';box.appendChild(b)}"
+      +"let events=JSON.parse(localStorage.getItem('events')||'[]');"
+      +"function render(){document.getElementById('list').innerHTML=events.map(e=>'<li>'+e+'</li>').join('')}"
+      +"document.getElementById('add').onclick=()=>{const e=document.getElementById('event').value.trim(),d=document.getElementById('date').value;"
+      +"if(!e||!d)return;events.push(d+' — '+e);localStorage.setItem('events',JSON.stringify(events));render()};render();");
+  if(has("alarm","wake up"))
+    return bldPage(title,'<h1>⏰ '+bldEsc(title)+'</h1><p class="sub">Keep this app open for the alarm sound.</p><div class="card"><div class="big" id="now"></div><input id="time" type="time"><button id="set">Set alarm</button><p id="msg"></p></div>',
+      "let target='';setInterval(()=>{const n=new Date();document.getElementById('now').textContent=n.toLocaleTimeString();"
+      +"const hhmm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');"
+      +"if(target&&hhmm===target){target='';document.getElementById('msg').textContent='⏰ Alarm! Wake up!';"
+      +"try{new AudioContext().createOscillator().connect(new AudioContext().destination)}catch(e){}alert('⏰ Alarm!')}},1000);"
+      +"document.getElementById('set').onclick=()=>{target=document.getElementById('time').value;"
+      +"document.getElementById('msg').textContent=target?'Alarm set for '+target:'Pick a time first'};");
+  if(has("map","location","gps","nearby"))
+    return bldPage(title,'<h1>📍 '+bldEsc(title)+'</h1><div class="card"><button id="go">Find my location</button><p id="out"></p><p><a id="link" href="#" target="_blank" rel="noopener"></a></p></div>',
+      "document.getElementById('go').onclick=()=>{const out=document.getElementById('out');out.textContent='Finding…';"
+      +"if(!navigator.geolocation){out.textContent='Location not supported here';return}"
+      +"navigator.geolocation.getCurrentPosition(pos=>{const la=pos.coords.latitude.toFixed(5),lo=pos.coords.longitude.toFixed(5);"
+      +"out.textContent='Latitude '+la+', Longitude '+lo;const a=document.getElementById('link');"
+      +"a.href='https://www.openstreetmap.org/?mlat='+la+'&mlon='+lo+'#map=15/'+la+'/'+lo;a.textContent='Open in map 🗺️'},"
+      +"()=>out.textContent='Permission denied or location unavailable')};");
+  if(has("contact","phonebook","address book"))
+    return bldPage(title,'<h1>📇 '+bldEsc(title)+'</h1><div class="card"><input id="name" placeholder="Name"><input id="phone" placeholder="Phone number"><button id="add">Save contact</button><input id="search" placeholder="Search contacts..." style="margin-top:12px"><ul id="list"></ul></div>',
+      "let items=JSON.parse(localStorage.getItem('contacts')||'[]');"
+      +"function render(q){document.getElementById('list').innerHTML=items.filter(i=>!q||i.toLowerCase().includes(q))"
+      +".map(i=>'<li>'+i+'</li>').join('');localStorage.setItem('contacts',JSON.stringify(items))}"
+      +"document.getElementById('add').onclick=()=>{const n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim();"
+      +"if(!n)return;items.push(n+(p?' — '+p:''));render('')};"
+      +"document.getElementById('search').oninput=e=>render(e.target.value.toLowerCase());render('');");
+  if(has("news","blog","article","khabar"))
+    return bldPage(title,'<h1>📰 '+bldEsc(title)+'</h1><p class="sub">Sample articles — edit them in the Code Editor, or connect your own news source.</p><div class="card"><input id="search" placeholder="Search articles..."></div><div id="posts"></div>',
+      "const posts=[['Welcome to '+document.title,'This is your first article. Edit this text in the Code Editor.'],"
+      +"['How to use this app','Tap an article to read it. Use search to find topics quickly.'],"
+      +"['Your next story','Write your own headline and story here.']];"
+      +"function render(q){const box=document.getElementById('posts');box.innerHTML='';"
+      +"posts.filter(p=>!q||(p[0]+p[1]).toLowerCase().includes(q)).forEach(p=>{const d=document.createElement('div');"
+      +"d.className='card';d.innerHTML='<h2>'+p[0]+'</h2><p>'+p[1]+'</p>';box.appendChild(d)})}"
+      +"document.getElementById('search').oninput=e=>render(e.target.value.toLowerCase());render('');");
+  if(has("quote","motivation","inspiration","suvichar"))
+    return bldPage(title,'<h1>🌅 '+bldEsc(title)+'</h1><div class="card"><p id="quote" style="font-size:22px;line-height:1.5"></p><button id="next">New quote</button></div>',
+      "const q=['Small steps every day beat big plans someday.','Hard work today, easy life tomorrow.',"
+      +"'You do not need to be perfect. You need to start.','Mehnat kabhi bekaar nahi jaati.',"
+      +"'Learn one new thing today.'];let i=Math.floor(Math.random()*q.length);"
+      +"function show(){document.getElementById('quote').textContent='“'+q[i%q.length]+'”';i++}"
+      +"document.getElementById('next').onclick=show;show();");
+  if(has("countdown","birthday reminder","days left"))
+    return bldPage(title,'<h1>⏳ '+bldEsc(title)+'</h1><div class="card"><label>Special date</label><input id="date" type="date"><button id="go">Count days</button><div class="big" id="out" style="font-size:28px"></div></div>',
+      "document.getElementById('go').onclick=()=>{const d=new Date(document.getElementById('date').value);if(isNaN(d))return;"
+      +"const days=Math.ceil((d-new Date())/86400000);"
+      +"document.getElementById('out').textContent=days>0?days+' days left 🎉':days===0?'Today is the day 🎉':Math.abs(days)+' days ago'};");
+  /* custom app built from the words in the prompt — never a plain counter */
+  const cleanWords=p.replace(/[^a-z ]/g," ").split(/\s+/).filter(w=>w.length>2&&!["make","build","create","banao","app","please","with","that","this","want","need"].includes(w));
+  const topic=cleanWords.slice(0,3).join(" ")||"my app";
   return bldPage(title,'<h1>✨ '+bldEsc(title)+'</h1><p class="sub">'+bldEsc(prompt)+'</p>'
-    +'<div class="card"><h2>Start here</h2><input id="inp" placeholder="Type something...">'
-    +'<button id="add">Add</button><ul id="list"></ul></div>'
-    +'<div class="card"><h2>Counter</h2><div class="big" id="n">0</div><button id="plus">+1</button></div>'
-    +'<p class="muted">This starter app was made from your prompt. Open the Code Editor to change anything, then download your APK.</p>',
-    "let n=0;document.getElementById('plus').onclick=()=>{n++;document.getElementById('n').textContent=n};"
+    +'<div class="card"><h2>🏠 Home — '+bldEsc(topic)+'</h2><p>Your custom app is ready. Add your first item below, search it, and tick it done. Everything saves on this device.</p></div>'
+    +'<div class="card"><h2>➕ Add</h2><input id="inp" placeholder="Add something for '+bldEsc(topic)+'..."><button id="add">Add</button>'
+    +'<input id="search" placeholder="🔍 Search..." style="margin-top:10px"><ul id="list"></ul><p class="muted" id="summary"></p></div>'
+    +'<div class="card"><h2>⭐ Quick actions</h2><div class="row"><button id="idea">💡 New idea</button><button id="share">📤 Share app</button></div><p id="msg"></p></div>'
+    +'<p class="muted">Want a specific type? Try prompts like: funny game, shop app, music piano, recipe app, fitness app, chat app, memory game, converter app.</p>',
+    "let items=JSON.parse(localStorage.getItem('customItems')||'[]');"
+    +"function save(){localStorage.setItem('customItems',JSON.stringify(items))}"
+    +"function render(q){const list=document.getElementById('list');list.innerHTML='';let done=0;"
+    +"items.forEach((t,i)=>{if(t.done)done++;if(q&&!t.text.toLowerCase().includes(q))return;"
+    +"const li=document.createElement('li');li.textContent=(t.done?'✓ ':'')+t.text;if(t.done)li.className='done';"
+    +"li.onclick=()=>{items[i].done=!items[i].done;save();render(q)};list.appendChild(li)});"
+    +"document.getElementById('summary').textContent=items.length?done+' of '+items.length+' done':'Nothing added yet'}"
     +"document.getElementById('add').onclick=()=>{const v=document.getElementById('inp').value.trim();if(!v)return;"
-    +"const li=document.createElement('li');li.textContent=v;document.getElementById('list').appendChild(li);"
-    +"document.getElementById('inp').value=''};");
-}
-function bldSplitRawCode(raw){
+    +"items.push({text:v,done:false});document.getElementById('inp').value='';save();render('')};"
+    +"document.getElementById('search').oninput=e=>render(e.target.value.toLowerCase());"
+    +"const ideas=['Add a photo section','Add a daily reminder','Add categories','Add a favourite button','Add a share button'];"
+    +"document.getElementById('idea').onclick=()=>document.getElementById('msg').textContent='💡 '+ideas[Math.floor(Math.random()*ideas.length)];"
+    +"document.getElementById('share').onclick=async()=>{try{await navigator.share({title:document.title,text:document.title})}catch(e){document.getElementById('msg').textContent='Sharing not available here'}};"
+    +"render('');");
+}function bldSplitRawCode(raw){
   let html=String(raw||""),css="",js="";
   html=html.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi,(m,c)=>{css+=(css?"\n":"")+c.trim();return "<!-- style moved to style.css -->";});
   html=html.replace(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi,(m,c)=>{if(c.trim())js+=(js?"\n":"")+c.trim();return "<!-- script moved to app.js -->";});
