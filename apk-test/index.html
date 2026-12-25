@@ -110,6 +110,15 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 @keyframes spin{to{transform:rotate(360deg)}}
 #fileList .pill{margin:0 4px 6px 0}
 .dlrow{display:flex;gap:10px;flex-wrap:wrap}.dlrow .btn{flex:1;min-width:170px;padding:14px;font-size:16px}
+#btnDownloadApkPhone{width:100%;font-size:20px;padding:18px;margin-top:14px;border-radius:14px;box-shadow:0 6px 24px rgba(34,197,94,.35)}
+#btnDownloadApkPhone:disabled,#btnDownloadApkBar:disabled{opacity:.55;cursor:wait}
+#apkReadyBar{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0f2a1a;border:2px solid #22c55e;border-radius:16px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6);align-items:center;gap:12px;max-width:760px;margin:0 auto}
+#apkReadyBar.show{display:flex}
+#apkReadyBar .readytext{flex:1;min-width:0;color:#dcfce7;font-weight:700;font-size:16px}
+#apkReadyBar .readytext small{display:block;color:#86efac;font-weight:600;font-size:13px}
+#btnDownloadApkBar{font-size:18px;padding:15px 20px;border-radius:12px;white-space:nowrap}
+#apkReadyClose{background:none;border:0;color:#86efac;font-size:20px;cursor:pointer;padding:6px}
+@media(max-width:560px){#apkReadyBar{flex-wrap:wrap}#btnDownloadApkBar{flex:1}}
 
 </style>
 </head>
@@ -137,7 +146,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="builder-grid">
 <div>
 <div class="card">
-<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v6 — press Send, watch it think &amp; build</span></h2>
+<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v7 — after build, Download APK button is under the phone</span></h2>
 <textarea id="promptInput" rows="3" placeholder="Example: calculator app banao / make a to-do list app / weather app / snake game"></textarea>
 <input id="appNameInput" placeholder="App name (auto-filled from your prompt)">
 <div class="chips">
@@ -210,11 +219,14 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="card phonewrap">
 <h2>📱 Live Preview Phone</h2>
 <div class="phone"><iframe id="builderScreen" title="Built app live preview" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
+<button class="btn green" id="btnDownloadApkPhone">⬇ Download APK</button>
+<p style="color:#86efac;font-size:14px;font-weight:600">👆 Your app is ready? Press this green button — your signed APK file will download.</p>
 <p style="color:#7c8dab;font-size:13px">Press Send and your app is built step by step, then runs here. Tap buttons and test it like a real phone.</p>
 </div>
 </div>
 </div>
 </section>
+<div id="apkReadyBar" role="status"><div class="readytext"><span id="apkReadyText">✅ Your app is ready!</span><small>Press Download APK to get your Android app file.</small></div><button class="btn green" id="btnDownloadApkBar">⬇ Download APK</button><button id="apkReadyClose" aria-label="Close">✕</button></div>
 <div class="adbox">Advertisement</div>
 <div id="tester">
 <div id="drop" role="button" tabindex="0" aria-label="Upload APK or XAPK file to test">
@@ -1758,6 +1770,16 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
   document.querySelectorAll("[data-prompt]").forEach(chip=>chip.onclick=()=>{
     if(bldBuilding)return;
     $("promptInput").value=chip.dataset.prompt;$("btnBuildPrompt").click();});
+  function showApkReady(name){
+    const bar=$("apkReadyBar");if(!bar)return;
+    $("apkReadyText").textContent="✅ "+(name||"Your app")+" is ready!";
+    bar.classList.add("show");
+    const label="⬇ Download APK — "+(name||"My App");
+    $("btnDownloadApkPhone").textContent=label;
+    $("btnDownloadApkBar").textContent="⬇ Download APK";
+  }
+  const readyClose=$("apkReadyClose");
+  if(readyClose)readyClose.onclick=()=>$("apkReadyBar").classList.remove("show");
   let bldBuilding=false;
   const bldWait=ms=>new Promise(r=>setTimeout(r,ms));
   $("btnBuildPrompt").onclick=async()=>{
@@ -1800,7 +1822,8 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     showTab("index.html",true);refreshFileList(["index.html","style.css","app.js"]);
     bLog("✨ App ready: "+bldAppName+" — source files auto-created (index.html, style.css, app.js). Edit code below, preview is live.","ok");
     runPreview(true);
-    bStatus("✅ "+bldAppName+" ready. Test it in the phone, fix anything in the editor, then download your APK.");
+    bStatus("✅ "+bldAppName+" ready! Now press the big green ⬇ Download APK button under the phone (or in the green bar below).");
+    showApkReady(bldAppName);
     btn.disabled=false;btn.textContent="➤ Send — Build my app";
     document.querySelectorAll("[data-prompt]").forEach(c=>c.disabled=false);
     bldBuilding=false;
@@ -1868,7 +1891,8 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     showTab("index.html",true);refreshFileList(found);
     bLog("📂 Source loaded. Entry file auto-found and split into index.html / style.css / app.js. Preview is live — fix errors here, then download APK.","ok");
     runPreview(true);
-    bStatus("✅ Source files loaded: "+found.length+" file(s). Edit live below, then download your APK.");
+    bStatus("✅ Source files loaded: "+found.length+" file(s). Edit live, then press ⬇ Download APK under the phone.");
+    showApkReady(bldAppName);
   });
   /* edit the APK that was just tested */
   const editBtn=$("btnEditTested");
@@ -1879,7 +1903,7 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     bldAppName=$("appNameInput").value.trim()||"My Fixed App";$("appNameInput").value=bldAppName;
     showTab("index.html",true);refreshFileList(["assets/index.html from your APK"]);
     bLog("✏️ Your APK screen code is now in the editor. Fix it live, preview, then Download APK.","ok");
-    runPreview(true);
+    runPreview(true);showApkReady(bldAppName);
     $("builder").scrollIntoView({behavior:"smooth"});
   };
   function downloadBlob(blob,name){
@@ -1908,12 +1932,13 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
       appSlug()+"-source.zip");
     bLog("⬇ Source ZIP downloaded (index.html, style.css, app.js, README).","ok");
   };
-  $("btnDownloadApk").onclick=async()=>{
+  const apkButtons=[$("btnDownloadApk"),$("btnDownloadApkPhone"),$("btnDownloadApkBar")].filter(Boolean);
+  async function downloadApk(){
     const combined=runPreview(false);
     bldAppName=$("appNameInput").value.trim()||bldAppName||"My App";
     $("appNameInput").value=bldAppName;
     bStatus("📦 Building your signed APK in your browser… (first time makes your signing key, a few seconds)");
-    $("btnDownloadApk").disabled=true;
+    apkButtons.forEach(b=>{b.disabled=true;b.dataset.oldText=b.textContent;b.textContent="⏳ Making your APK…";});
     try{
       let saved=null;
       try{saved=JSON.parse(localStorage.getItem("apkTestLabSigningKey")||"null");}catch(e){}
@@ -1937,12 +1962,14 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     }catch(err){
       bLog("❌ APK build failed: "+err.message,"err");
       bStatus("❌ APK build failed: "+err.message+" — your source ZIP and HTML downloads still work.");
-    }finally{$("btnDownloadApk").disabled=false;}
-  };
+    }finally{apkButtons.forEach(b=>{b.disabled=false;if(b.dataset.oldText)b.textContent=b.dataset.oldText;});}
+  }
+  apkButtons.forEach(b=>b.onclick=downloadApk);
   /* starter app so the phone is never empty */
   const starter=bldGenerateFromPrompt("calculator app");
   bldFiles["index.html"]=starter.html;bldFiles["style.css"]=starter.css;bldFiles["app.js"]=starter.js;
   bldAppName="Calculator";$("appNameInput").value="Calculator";
+  $("btnDownloadApkPhone").textContent="⬇ Download APK — Calculator";
   showTab("index.html",true);refreshFileList();runPreview(false);
   bLog("✨ Write a prompt above, paste raw code, or open source files — your app runs live in the phone. Then download the APK.","ok");
 }
