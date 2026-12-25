@@ -95,6 +95,19 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 #builderLog{background:#050a14;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;height:170px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 #builderLog .err{color:#fca5a5}#builderLog .ok{color:#86efac}#builderLog .tap{color:#7dd3fc}#builderLog .dim{color:#64748b}
 #builderStatus{text-align:center;color:#fbbf24;min-height:24px;font-weight:600;margin:10px 0}
+#btnBuildPrompt{font-size:18px;padding:16px}
+#btnBuildPrompt:disabled{opacity:.55;cursor:wait}
+.sendhint{color:#93a5c0;font-size:13.5px;margin:8px 0 0;text-align:center}
+#thinkBox{display:none;background:#0b1526;border:1px solid #24507e;border-radius:14px;padding:14px 16px;margin:12px 0}
+#thinkBox.show{display:block}
+#thinkBox h3{margin:0 0 10px;font-size:16px;color:#bae6fd}
+.thinkbar{height:10px;background:#132238;border-radius:999px;overflow:hidden;margin-bottom:12px}
+#thinkFill{height:100%;width:0;background:linear-gradient(90deg,#0284c7,#22c55e);border-radius:999px;transition:width .5s ease}
+.thinkstep{display:flex;gap:10px;align-items:center;padding:6px 0;color:#64748b;font-size:15px}
+.thinkstep.active{color:#eef2ff;font-weight:700}
+.thinkstep.done{color:#86efac}
+.spinner{width:18px;height:18px;flex:0 0 18px;border:3px solid #24507e;border-top-color:#38bdf8;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 #fileList .pill{margin:0 4px 6px 0}
 .dlrow{display:flex;gap:10px;flex-wrap:wrap}.dlrow .btn{flex:1;min-width:170px;padding:14px;font-size:16px}
 
@@ -124,7 +137,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="builder-grid">
 <div>
 <div class="card">
-<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v5 — XAPK/APKS split-bundle tester added</span></h2>
+<h2>1️⃣ Describe your app (prompt) <span style="font-size:12px;color:#7dd3fc">v6 — press Send, watch it think &amp; build</span></h2>
 <textarea id="promptInput" rows="3" placeholder="Example: calculator app banao / make a to-do list app / weather app / snake game"></textarea>
 <input id="appNameInput" placeholder="App name (auto-filled from your prompt)">
 <div class="chips">
@@ -156,10 +169,12 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <button class="chip" data-prompt="habit tracker app">🔥 Habit</button>
 </div>
 <div class="dlrow">
-<button class="btn green" id="btnBuildPrompt">🛠️ Build app from prompt</button>
+<button class="btn green" id="btnBuildPrompt">➤ Send — Build my app</button>
 <button class="btn ghost" id="btnOpenSource">📂 Open raw code / source files / ZIP</button>
 </div>
 <input type="file" id="sourceFiles" class="hidden" multiple accept=".html,.htm,.css,.js,.mjs,.json,.txt,.zip,.png,.jpg,.jpeg,.gif,.webp,.svg">
+<p class="sendhint">✍️ Write your prompt, then press <strong>Send</strong>. Nothing builds while you type — after Send, watch the thinking steps, then your app appears in the phone.</p>
+<div id="thinkBox"><h3>🧠 Thinking &amp; building your app…</h3><div class="thinkbar"><div id="thinkFill"></div></div><div id="thinkSteps"></div></div>
 <div id="builderStatus"></div>
 <div id="fileList"></div>
 </div>
@@ -195,7 +210,7 @@ footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:
 <div class="card phonewrap">
 <h2>📱 Live Preview Phone</h2>
 <div class="phone"><iframe id="builderScreen" title="Built app live preview" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
-<p style="color:#7c8dab;font-size:13px">Your app runs here live while you type. Tap buttons and test it like a real phone.</p>
+<p style="color:#7c8dab;font-size:13px">Press Send and your app is built step by step, then runs here. Tap buttons and test it like a real phone.</p>
 </div>
 </div>
 </div>
@@ -1741,12 +1756,43 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     catch(e){bLog("Copy failed: "+e.message,"err");}
   };
   document.querySelectorAll("[data-prompt]").forEach(chip=>chip.onclick=()=>{
+    if(bldBuilding)return;
     $("promptInput").value=chip.dataset.prompt;$("btnBuildPrompt").click();});
-  $("btnBuildPrompt").onclick=()=>{
+  let bldBuilding=false;
+  const bldWait=ms=>new Promise(r=>setTimeout(r,ms));
+  $("btnBuildPrompt").onclick=async()=>{
+    if(bldBuilding)return;
     const prompt=$("promptInput").value.trim();
-    if(!prompt){bStatus("✍️ First write what app you want. Example: calculator app banao");return;}
-    bStatus("🛠️ Building your app from the prompt…");
-    const gen=bldGenerateFromPrompt(prompt);
+    if(!prompt){bStatus("✍️ First write what app you want, then press Send. Example: calculator app banao");$("promptInput").focus();return;}
+    bldBuilding=true;
+    const btn=$("btnBuildPrompt");btn.disabled=true;btn.textContent="⏳ Building… please wait";
+    document.querySelectorAll("[data-prompt]").forEach(c=>c.disabled=true);
+    const steps=[
+      "🧠 Understanding your prompt: \u201C"+prompt.slice(0,60)+"\u201D",
+      "🎨 Planning the screens, buttons and colours",
+      "🛠️ Writing the source files — index.html, style.css, app.js",
+      "🔍 Checking the code for errors",
+      "📱 Starting your app in the preview phone"
+    ];
+    const box=$("thinkBox"),list=$("thinkSteps"),fill=$("thinkFill");
+    box.classList.add("show");list.innerHTML="";fill.style.width="0%";
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+    bStatus("🧠 Thinking… building your app step by step. Please wait.");
+    bLog("➤ Send pressed — prompt received: "+prompt,"tap");
+    let gen=null;
+    for(let i=0;i<steps.length;i++){
+      const row=document.createElement("div");row.className="thinkstep active";
+      row.innerHTML='<span class="spinner"></span><span></span>';
+      row.lastChild.textContent=steps[i];list.appendChild(row);
+      fill.style.width=Math.round((i+0.5)/steps.length*100)+"%";
+      await bldWait(650);
+      if(i===2)gen=bldGenerateFromPrompt(prompt);
+      if(i===3&&gen){try{new Function(gen.js||"");}catch(e){bLog("❌ JavaScript error: "+e.message,"err");}}
+      row.className="thinkstep done";row.innerHTML="<span>✅</span><span></span>";
+      row.lastChild.textContent=steps[i];
+      fill.style.width=Math.round((i+1)/steps.length*100)+"%";
+      bLog("✅ "+steps[i],"ok");
+    }
     bldFiles["index.html"]=gen.html;bldFiles["style.css"]=gen.css;bldFiles["app.js"]=gen.js;
     const typedName=$("appNameInput").value.trim();
     bldAppName=(!typedName||typedName===bldAutoName)?bldTitleFromPrompt(prompt):typedName;
@@ -1755,14 +1801,15 @@ if(typeof document!=="undefined"&&document.getElementById("builder")){
     bLog("✨ App ready: "+bldAppName+" — source files auto-created (index.html, style.css, app.js). Edit code below, preview is live.","ok");
     runPreview(true);
     bStatus("✅ "+bldAppName+" ready. Test it in the phone, fix anything in the editor, then download your APK.");
+    btn.disabled=false;btn.textContent="➤ Send — Build my app";
+    document.querySelectorAll("[data-prompt]").forEach(c=>c.disabled=false);
+    bldBuilding=false;
     $("builderScreen").scrollIntoView({behavior:"smooth",block:"center"});
   };
-  let promptDebounce=null;
+  /* typing only shows a hint — building starts only on Send */
   $("promptInput").addEventListener("input",()=>{
-    clearTimeout(promptDebounce);
-    promptDebounce=setTimeout(()=>{
-      if($("promptInput").value.trim().length>=4)$("btnBuildPrompt").click();
-    },900);
+    if(bldBuilding)return;
+    bStatus($("promptInput").value.trim()?"✍️ Prompt ready — press ➤ Send to build your app.":"");
   });
   $("promptInput").addEventListener("keydown",e=>{
     if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("btnBuildPrompt").click();}
