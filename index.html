@@ -2807,8 +2807,8 @@ showDemo();renderDemoUrl();
 function godLiveEmail(){var el=document.getElementById('uEmail');return ((el?el.value.trim():'')||(function(){try{return JSON.parse(localStorage.getItem('godai_godEmail'))||''}catch(e){return ''}})()).toLowerCase()}
 async function godLiveReal(){var el=document.getElementById('godLiveReal');if(!el)return;var em=godLiveEmail();
 if(!em){el.innerHTML='Write your email in <b>Login</b> above first — then your real work will appear here.';return}
-try{let r=await fetch('https://god-ai-server.onrender.com/api/jobs');let d=await r.json();
-let jobs=(d.jobs||[]).filter(function(j){var p=j.payload||{},res=j.result||{};if(p.kind==='god_user')return false;return String(p.email||res.email||'').toLowerCase()===em}).slice(0,5);
+try{let r=await fetch('https://god-ai-server.onrender.com/api/jobs?email='+encodeURIComponent(em));let d=await r.json();
+let jobs=(d.jobs||[]).filter(function(j){var p=j.payload||{},res=j.result||{};if(p.kind==='god_user')return false;return true /* server already email-filtered */}).slice(0,5);
 var now=document.getElementById('liveNow'),meta=document.getElementById('liveMeta'),badge=document.getElementById('liveBadge');
 if(!jobs.length){el.innerHTML='<b>Your work:</b> there is no job for this email yet. Daily work will appear here at its time.';if(now)now.innerHTML='No work yet for <span>this email</span>.';if(meta)meta.textContent='If your account is active, the daily video is made at its time and the status appears here.';if(badge){badge.textContent='READY';badge.className='liveBadge paused'}return}
 el.innerHTML='<b>Your real work (latest first):</b>'+jobs.map(function(j){var res=j.result||{};var up=(res.uploads&&res.uploads[0]&&res.uploads[0].url)?' · <a href="'+res.uploads[0].url+'" target="_blank" rel="noopener">Watch video</a>':'';var ttl=res.title?' — '+String(res.title).replace(/</g,'&lt;'):'';return '<div>'+new Date(j.createdAt||j.created_at).toLocaleString()+' — '+(j.type||j.kind||'job')+': <b>'+j.status+'</b>'+ttl+up+'</div>'}).join('');
