@@ -1,0 +1,31 @@
+/* scroll-driven-v1: reveal on scroll + reading progress. No-JS, progressive enhancement. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section, article, .card, .feature, .plan, footer {
+      animation: sdReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes sdReveal {
+      from { opacity: .15; transform: translateY(28px); }
+      to { opacity: 1; transform: none; }
+    }
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 4px;
+      width: 100%;
+      z-index: 99999;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4, #f59e0b);
+      animation: sdProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes sdProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
